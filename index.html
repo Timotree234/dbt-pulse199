@@ -1,0 +1,1362 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>DBT Pulse - Ultimate Neon & Audio Edition</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&family=Kanit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+    <style>
+        :root {
+            /* 8 High-Vibrance Pastel Neon Palette */
+            --c-about: #00BAF2;
+            --c-curriculum: #FF7700;
+            --c-personnel: #A825F8;
+            --c-facilities: #00D084;
+            --c-news: #FF3388;
+            --c-achieve: #FFAA00;
+            --c-uniform: #6366F1;
+            --c-contact: #FF2E63;
+
+            /* Light Mode Variables */
+            --pure-white: #FFFFFF;
+            --bg-light: #FAF7FF;
+            --glass-white: rgba(255, 255, 255, 0.96);
+            --border-purple: rgba(192, 132, 252, 0.45);
+            --text-dark: #2E1065;
+            --text-muted: #6B7280;
+            --vivid-shadow: 0 16px 36px rgba(168, 85, 247, 0.15);
+            --nav-bg: rgba(255, 255, 255, 0.96);
+            --card-hover-bg: #FAF5FF;
+            --input-bg: #FFFFFF;
+            --gray-bg: #F8FAFC;
+        }
+
+        /* Dark Mode Variables (Cyberpunk Vibe) */
+        [data-theme="dark"] {
+            --pure-white: #1E293B; /* Slate 800 */
+            --bg-light: #0F172A; /* Slate 900 */
+            --glass-white: rgba(30, 41, 59, 0.96);
+            --border-purple: rgba(168, 85, 247, 0.4);
+            --text-dark: #F8FAFC; /* Slate 50 */
+            --text-muted: #94A3B8; /* Slate 400 */
+            --vivid-shadow: 0 16px 36px rgba(0, 0, 0, 0.6);
+            --nav-bg: rgba(15, 23, 42, 0.96);
+            --card-hover-bg: #334155;
+            --input-bg: #334155;
+            --gray-bg: #1E293B;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Kanit', 'Plus Jakarta Sans', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+            transition: background-color 0.3s, color 0.3s, border-color 0.3s;
+        }
+
+        html, body {
+            width: 100%;
+            height: 100%;
+            height: 100dvh;
+            overflow: hidden;
+            background: #EDE4FF;
+        }
+
+        [data-theme="dark"] body { background: #020617; }
+
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: var(--text-dark);
+        }
+
+        .device-container {
+            width: 100%;
+            max-width: 430px;
+            height: 100%;
+            height: 100dvh;
+            background: var(--bg-light);
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        @media (min-width: 480px) {
+            .device-container {
+                height: min(900px, 96dvh);
+                border-radius: 44px;
+                border: 8px solid #FFFFFF;
+                box-shadow: 0 25px 80px rgba(168, 85, 247, 0.35);
+            }
+            [data-theme="dark"] .device-container {
+                border-color: #334155;
+                box-shadow: 0 25px 80px rgba(0, 0, 0, 0.8);
+            }
+        }
+
+        /* 0. INTRO ANIMATION SCREEN */
+        .intro-anim-screen {
+            position: absolute;
+            inset: 0;
+            background: #9333EA;
+            z-index: 4000;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+
+        .intro-anim-screen.hide {
+            opacity: 0;
+            pointer-events: none;
+            transform: translateY(-20px) scale(1.05);
+        }
+
+        .pulse-logo-box {
+            width: 120px;
+            height: 120px;
+            background: #FFFFFF;
+            border-radius: 30px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 4rem;
+            color: #9333EA;
+            box-shadow: 0 0 40px rgba(255, 255, 255, 0.5);
+            animation: introHeartbeat 1.2s infinite cubic-bezier(0.25, 1, 0.5, 1);
+        }
+
+        .intro-text {
+            color: #FFFFFF;
+            font-size: 1.8rem;
+            font-weight: 800;
+            margin-top: 20px;
+            letter-spacing: 2px;
+            opacity: 0;
+            animation: fadeInUp 0.8s forwards 0.5s;
+        }
+
+        @keyframes introHeartbeat {
+            0% { transform: scale(1); box-shadow: 0 0 20px rgba(255,255,255,0.4); }
+            15% { transform: scale(1.15); box-shadow: 0 0 50px rgba(255,255,255,0.8); }
+            30% { transform: scale(1); box-shadow: 0 0 20px rgba(255,255,255,0.4); }
+            45% { transform: scale(1.15); box-shadow: 0 0 50px rgba(255,255,255,0.8); }
+            60%, 100% { transform: scale(1); box-shadow: 0 0 20px rgba(255,255,255,0.4); }
+        }
+
+        @keyframes fadeInUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+
+        /* 1. CUSTOM LOGIN SCREEN */
+        .splash-screen {
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(circle at center, var(--pure-white) 0%, var(--bg-light) 100%);
+            z-index: 3000;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 24px;
+            text-align: center;
+            transition: all 0.6s cubic-bezier(0.8, 0, 0.2, 1);
+        }
+
+        .splash-screen.hide { opacity: 0; pointer-events: none; transform: scale(1.06); }
+
+        .mascot-chibi-box { position: relative; margin-bottom: 20px; animation: jellyFloat 3s infinite ease-in-out; }
+        .marshmallow-bot { width: 110px; height: 110px; border-radius: 46% 46% 42% 42%; background: linear-gradient(135deg, #FFFFFF 0%, #F5E6FF 100%); border: 4px solid #E9D5FF; box-shadow: 0 16px 36px rgba(192, 132, 252, 0.35); display: flex; flex-direction: column; justify-content: center; align-items: center; position: relative; }
+        .bot-ear { position: absolute; top: -10px; width: 26px; height: 26px; background: linear-gradient(135deg, #F3E8FF, #E9D5FF); border: 3px solid #DDD6FE; border-radius: 50% 50% 20% 20%; }
+        .bot-ear.left { left: 8px; transform: rotate(-18deg); } .bot-ear.right { right: 8px; transform: rotate(18deg); }
+        .bot-eyes { display: flex; gap: 20px; margin-bottom: 6px; }
+        .bot-eye { width: 14px; height: 16px; background: #581C87; border-radius: 50%; position: relative; animation: cuteBlink 3.5s infinite; }
+        .bot-eye::after { content: ''; position: absolute; top: 2px; right: 2px; width: 5px; height: 5px; background: #FFFFFF; border-radius: 50%; }
+        .bot-blush { position: absolute; bottom: 26px; width: 14px; height: 8px; background: #F472B6; border-radius: 50%; opacity: 0.7; }
+        .bot-blush.left { left: 14px; } .bot-blush.right { right: 14px; }
+        .bot-mouth { width: 12px; height: 6px; border-bottom: 3px solid #7E22CE; border-radius: 0 0 10px 10px; }
+
+        @keyframes jellyFloat { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+        @keyframes cuteBlink { 0%, 46%, 54%, 100% { transform: scaleY(1); } 50% { transform: scaleY(0.1); } }
+
+        .splash-title { font-size: 2rem; font-weight: 800; background: linear-gradient(135deg, #6B21A8, #C084FC); -webkit-background-clip: text; -webkit-text-fill-color: transparent; margin-bottom: 4px; }
+        .splash-sub { font-size: 0.8rem; color: var(--text-muted); margin-bottom: 24px; line-height: 1.4; }
+
+        /* Login Input Styles */
+        .login-box { display: flex; flex-direction: column; gap: 14px; width: 100%; max-width: 280px; }
+        .input-group { position: relative; width: 100%; }
+        .input-group i { position: absolute; left: 16px; top: 50%; transform: translateY(-50%); color: #A855F7; font-size: 1.1rem; }
+        .input-group input { width: 100%; padding: 14px 20px 14px 44px; border-radius: 20px; border: 1.5px solid var(--border-purple); background: var(--input-bg); color: var(--text-dark); font-size: 0.9rem; outline: none; transition: all 0.3s; box-shadow: inset 0 2px 5px rgba(0,0,0,0.02); }
+        .input-group input:focus { border-color: #9333EA; box-shadow: 0 0 15px rgba(147, 51, 234, 0.2); }
+
+        .login-submit-btn { background: linear-gradient(135deg, #A855F7, #9333EA); color: #FFFFFF; border: none; padding: 14px; border-radius: 20px; font-size: 0.95rem; font-weight: 700; cursor: pointer; box-shadow: 0 6px 20px rgba(147, 51, 234, 0.3); position: relative; overflow: hidden; transition: transform 0.2s; display: flex; justify-content: center; align-items: center; gap: 8px; }
+        .login-submit-btn:active { transform: scale(0.95); }
+
+        .loading-overlay { position: absolute; inset: 0; background: rgba(147, 51, 234, 0.9); border-radius: 20px; display: flex; justify-content: center; align-items: center; opacity: 0; pointer-events: none; transition: opacity 0.2s; }
+        .login-submit-btn.loading .loading-overlay { opacity: 1; }
+        .spinner-loader { width: 20px; height: 20px; border: 3px solid rgba(255, 255, 255, 0.3); border-top-color: #FFFFFF; border-radius: 50%; animation: spin 1s linear infinite; }
+        @keyframes spin { to { transform: rotate(360deg); } }
+
+        .login-links { display: flex; flex-direction: column; gap: 10px; margin-top: 8px; }
+        .login-links span { font-size: 0.75rem; font-weight: 600; color: var(--text-muted); text-decoration: underline; cursor: pointer; }
+
+        /* 2. TOP NAVBAR & LIVE CLOCK */
+        .neon-navbar {
+            background: var(--nav-bg);
+            backdrop-filter: blur(15px);
+            border-bottom: 1px solid var(--border-purple);
+            padding: 12px 18px;
+            padding-top: max(12px, env(safe-area-inset-top));
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-shrink: 0;
+            z-index: 100;
+        }
+
+        .app-brand { display: flex; align-items: center; gap: 10px; cursor: pointer; }
+        .brand-icon-mini { width: 36px; height: 36px; border-radius: 12px; background: linear-gradient(135deg, #C084FC, #9333EA); color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-size: 1.05rem; }
+        .brand-name-group h1 { font-size: 1.05rem; font-weight: 800; color: var(--text-dark); line-height: 1.1; margin-bottom: 2px;}
+        .brand-name-group p { font-size: 0.65rem; color: var(--text-muted); }
+
+        .nav-actions { display: flex; align-items: center; gap: 12px; }
+        .settings-btn { background: transparent; border: none; color: var(--text-muted); font-size: 1.2rem; cursor: pointer; transition: color 0.2s; }
+        .settings-btn:active { color: #9333EA; transform: rotate(45deg); }
+
+        .user-profile-pic {
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #C084FC, #9333EA);
+            border: 2px solid #E9D5FF;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 1rem; font-weight: 800; color: #FFFFFF;
+            overflow: hidden; box-shadow: 0 0 10px rgba(168, 85, 247, 0.3);
+        }
+
+        /* 3. TICKER BAR */
+        .neon-ticker-wrapper {
+            background: linear-gradient(90deg, #581C87, #9333EA);
+            color: #FFF;
+            height: 32px;
+            display: flex;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+            flex-shrink: 0;
+            z-index: 90;
+        }
+
+        .ticker-badge-fixed { background: #FBBF24; color: #451A03; font-weight: 800; padding: 0 10px; height: 100%; display: flex; align-items: center; gap: 6px; font-size: 0.68rem; z-index: 10; flex-shrink: 0; }
+        .ticker-marquee-container { flex: 1; overflow: hidden; white-space: nowrap; }
+        .ticker-text { display: inline-block; font-size: 0.72rem; padding-left: 100%; animation: marqueeScroll 18s linear infinite; }
+        @keyframes marqueeScroll { 0% { transform: translateX(0); } 100% { transform: translateX(-100%); } }
+
+        /* 4. SETTINGS MODAL */
+        .settings-modal { position: absolute; inset: 0; background: rgba(0, 0, 0, 0.6); backdrop-filter: blur(8px); z-index: 2500; display: none; flex-direction: column; justify-content: flex-end; opacity: 0; transition: opacity 0.3s; }
+        .settings-modal.active { display: flex; opacity: 1; }
+        .settings-content { background: var(--pure-white); border-radius: 30px 30px 0 0; padding: 24px 20px 40px; transform: translateY(100%); transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275); box-shadow: 0 -10px 40px rgba(0,0,0,0.2); }
+        .settings-modal.active .settings-content { transform: translateY(0); }
+        .settings-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
+        .settings-header h3 { font-size: 1.1rem; color: var(--text-dark); }
+        .close-settings { background: var(--bg-light); border: none; width: 30px; height: 30px; border-radius: 50%; color: var(--text-dark); cursor: pointer; }
+        .setting-row { display: flex; justify-content: space-between; align-items: center; padding: 14px 0; border-bottom: 1px solid var(--border-purple); }
+        .setting-label { display: flex; align-items: center; gap: 10px; font-size: 0.9rem; font-weight: 600; color: var(--text-dark); }
+        
+        .switch { position: relative; display: inline-block; width: 50px; height: 28px; }
+        .switch input { opacity: 0; width: 0; height: 0; }
+        .slider { position: absolute; cursor: pointer; inset: 0; background-color: #CBD5E1; transition: .4s; border-radius: 34px; }
+        .slider:before { position: absolute; content: ""; height: 20px; width: 20px; left: 4px; bottom: 4px; background-color: white; transition: .4s; border-radius: 50%; }
+        input:checked + .slider { background-color: #9333EA; }
+        input:checked + .slider:before { transform: translateX(22px); }
+
+        .lang-toggle { display: flex; background: var(--bg-light); border: 1px solid var(--border-purple); border-radius: 20px; overflow: hidden; }
+        .lang-btn { padding: 6px 12px; font-size: 0.75rem; font-weight: 700; border: none; background: transparent; color: var(--text-muted); cursor: pointer; }
+        .lang-btn.active { background: #9333EA; color: #FFF; }
+
+        /* 5. CONTENT BODY & HERO */
+        .content-scroll { flex: 1; overflow-y: auto; overflow-x: hidden; padding: 14px 16px 120px; scroll-behavior: smooth;}
+        .content-scroll::-webkit-scrollbar { display: none; }
+        .view-pane { display: none; animation: softFadeIn 0.3s cubic-bezier(0.16, 1, 0.3, 1); }
+        .view-pane.active { display: block; }
+        @keyframes softFadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+        .search-filter-box { position: relative; margin-bottom: 12px; }
+        .search-input { width: 100%; padding: 10px 14px 10px 38px; border-radius: 20px; border: 1.5px solid var(--border-purple); background: var(--pure-white); font-size: 0.8rem; outline: none; color: var(--text-dark); }
+        .search-icon-inside { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); color: #A855F7; font-size: 0.85rem; }
+
+        .neon-hero-animated {
+            background: linear-gradient(135deg, var(--pure-white) 0%, var(--bg-light) 100%);
+            border: 2px solid var(--border-purple);
+            border-radius: 24px;
+            padding: 18px 16px;
+            margin-bottom: 14px;
+            box-shadow: var(--vivid-shadow);
+            position: relative;
+            overflow: hidden;
+        }
+        .neon-hero-animated::after {
+            content: ''; position: absolute; top: -50%; left: -50%; width: 200%; height: 200%;
+            background: linear-gradient(60deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            transform: rotate(30deg); animation: shimmerEffect 5s infinite;
+        }
+        @keyframes shimmerEffect { 0% { transform: translateX(-100%) rotate(30deg); } 25%, 100% { transform: translateX(100%) rotate(30deg); } }
+
+        .greeting-badge { background: linear-gradient(135deg, #C084FC, #9333EA); color: #FFF; font-size: 0.65rem; font-weight: 700; padding: 4px 12px; border-radius: 12px; display: inline-flex; align-items: center; gap: 6px; margin-bottom: 8px; box-shadow: 0 4px 15px rgba(147, 51, 234, 0.35);}
+        .neon-hero-animated h2 { font-size: 1.25rem; font-weight: 800; color: var(--text-dark); margin-bottom: 4px; }
+        .neon-hero-animated p { font-size: 0.78rem; color: var(--text-muted); line-height: 1.4; }
+
+        .stats-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 14px; }
+        .stat-card { background: var(--pure-white); border: 1.5px solid var(--border-purple); border-radius: 18px; padding: 10px 4px; text-align: center; cursor: pointer; box-shadow: var(--vivid-shadow); }
+        .stat-card:active { transform: scale(0.92); }
+        .stat-card .num { font-size: 1.05rem; font-weight: 800; color: #9333EA; }
+        .stat-card .lbl { font-size: 0.65rem; color: var(--text-muted); }
+
+        /* 6. NEON HUB CARDS WITH GLOW */
+        .hub-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+        .neon-card { background: var(--pure-white); border-radius: 20px; padding: 14px; display: flex; flex-direction: column; gap: 8px; cursor: pointer; box-shadow: var(--vivid-shadow); transition: all 0.25s; }
+        .neon-card:active { transform: scale(0.92); }
+        .neon-card .card-icon { width: 44px; height: 44px; border-radius: 14px; display: flex; align-items: center; justify-content: center; font-size: 1.3rem; transition: transform 0.25s; pointer-events: none;}
+        .neon-card:active .card-icon { transform: scale(1.2) rotate(8deg); }
+        .neon-card h4 { font-size: 0.88rem; font-weight: 700; color: var(--text-dark); pointer-events: none;}
+        .neon-card p { font-size: 0.7rem; color: var(--text-muted); margin-top: -4px; pointer-events: none;}
+        
+        .card-about { border: 1.8px solid rgba(0, 186, 242, 0.4); } .card-about .card-icon { background: rgba(0, 186, 242, 0.15); color: var(--c-about); } .card-about:active { border-color: var(--c-about); box-shadow: 0 0 25px rgba(0, 186, 242, 0.6); }
+        .card-curriculum { border: 1.8px solid rgba(255, 119, 0, 0.4); } .card-curriculum .card-icon { background: rgba(255, 119, 0, 0.15); color: var(--c-curriculum); } .card-curriculum:active { border-color: var(--c-curriculum); box-shadow: 0 0 25px rgba(255, 119, 0, 0.6); }
+        .card-personnel { border: 1.8px solid rgba(168, 37, 248, 0.4); } .card-personnel .card-icon { background: rgba(168, 37, 248, 0.15); color: var(--c-personnel); } .card-personnel:active { border-color: var(--c-personnel); box-shadow: 0 0 25px rgba(168, 37, 248, 0.6); }
+        .card-facilities { border: 1.8px solid rgba(0, 208, 132, 0.4); } .card-facilities .card-icon { background: rgba(0, 208, 132, 0.15); color: var(--c-facilities); } .card-facilities:active { border-color: var(--c-facilities); box-shadow: 0 0 25px rgba(0, 208, 132, 0.6); }
+        .card-news { border: 1.8px solid rgba(255, 51, 136, 0.4); } .card-news .card-icon { background: rgba(255, 51, 136, 0.15); color: var(--c-news); } .card-news:active { border-color: var(--c-news); box-shadow: 0 0 25px rgba(255, 51, 136, 0.6); }
+        .card-achieve { border: 1.8px solid rgba(255, 170, 0, 0.4); } .card-achieve .card-icon { background: rgba(255, 170, 0, 0.15); color: var(--c-achieve); } .card-achieve:active { border-color: var(--c-achieve); box-shadow: 0 0 25px rgba(255, 170, 0, 0.6); }
+        .card-uniform { border: 1.8px solid rgba(99, 102, 241, 0.4); } .card-uniform .card-icon { background: rgba(99, 102, 241, 0.15); color: var(--c-uniform); } .card-uniform:active { border-color: var(--c-uniform); box-shadow: 0 0 25px rgba(99, 102, 241, 0.6); }
+        .card-contact { border: 1.8px solid rgba(255, 46, 99, 0.4); } .card-contact .card-icon { background: rgba(255, 46, 99, 0.15); color: var(--c-contact); } .card-contact:active { border-color: var(--c-contact); box-shadow: 0 0 25px rgba(255, 46, 99, 0.6); }
+
+        /* Shared Detail Cards */
+        .glass-detail-card { background: var(--pure-white); border: 1.5px solid var(--border-purple); border-radius: 20px; padding: 16px; margin-bottom: 12px; box-shadow: var(--vivid-shadow); }
+        .glass-detail-card h3 { font-size: 0.98rem; font-weight: 700; color: var(--text-dark); margin-bottom: 6px; display: flex; align-items: center; gap: 6px; }
+        .glass-detail-card p, .glass-detail-card li { font-size: 0.8rem; color: #9333EA; line-height: 1.5; }
+
+        .subpage-nav-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+        .back-nav-btn { background: var(--pure-white); border: 1.5px solid var(--border-purple); color: #9333EA; padding: 6px 14px; border-radius: 18px; font-size: 0.78rem; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 4px; box-shadow: var(--vivid-shadow); }
+        .home-shortcut-btn { background: rgba(147, 51, 234, 0.1); border: 1.5px solid var(--border-purple); color: #9333EA; width: 34px; height: 34px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 0.85rem; cursor: pointer; }
+
+        /* Teacher View */
+        .filter-pills-row { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 10px; }
+        .filter-pills-row::-webkit-scrollbar { display: none; }
+        .pill-btn { padding: 7px 14px; background: var(--pure-white); border: 1.5px solid var(--border-purple); border-radius: 16px; font-size: 0.74rem; font-weight: 700; color: var(--text-muted); cursor: pointer; white-space: nowrap; }
+        .pill-btn.active { background: linear-gradient(135deg, #9333EA, #7E22CE); color: #FFFFFF; border-color: #9333EA; }
+
+        .category-header { font-size: 0.85rem; font-weight: 700; color: #9333EA; text-transform: uppercase; margin: 14px 0 8px; display: flex; align-items: center; gap: 6px; }
+        .teacher-box { background: var(--pure-white); border: 1.5px solid var(--border-purple); border-radius: 20px; padding: 10px 14px; display: flex; align-items: center; gap: 12px; margin-bottom: 10px; box-shadow: var(--vivid-shadow); cursor: pointer; }
+        .teacher-box:active { transform: scale(0.95); background: var(--card-hover-bg); }
+        .teacher-avatar { width: 54px; height: 54px; border-radius: 16px; object-fit: cover; border: 2px solid var(--border-purple); flex-shrink: 0; pointer-events: none;}
+        .teacher-details { pointer-events: none; }
+        .teacher-details h4 { font-size: 0.9rem; font-weight: 700; color: var(--text-dark); }
+        .teacher-details p { font-size: 0.72rem; color: #9333EA; font-weight: 500; }
+        .teacher-details .badge-pos { font-size: 0.62rem; background: rgba(147, 51, 234, 0.1); color: #9333EA; padding: 2px 6px; border-radius: 6px; display: inline-block; margin-top: 2px; }
+
+        /* Uniform View */
+        .gender-filter-toggle { display: flex; background: var(--gray-bg); padding: 4px; border-radius: 18px; margin-bottom: 12px; border: 1px solid var(--border-purple); }
+        .gender-toggle-btn { flex: 1; padding: 6px; border-radius: 14px; font-size: 0.75rem; font-weight: 700; text-align: center; cursor: pointer; color: #9333EA; }
+        .gender-toggle-btn.active { background: var(--pure-white); color: #9333EA; box-shadow: var(--vivid-shadow); }
+
+        .uniform-type-pills { display: flex; gap: 8px; margin-bottom: 12px; overflow-x: auto; padding: 4px 2px 8px; -webkit-overflow-scrolling: touch; }
+        .uniform-type-pills::-webkit-scrollbar { height: 4px; }
+        .uniform-type-pills::-webkit-scrollbar-thumb { background: var(--border-purple); border-radius: 4px; }
+        .type-pill { flex: 0 0 auto; padding: 8px 14px; background: var(--pure-white); border: 1.5px solid var(--border-purple); border-radius: 16px; font-size: 0.76rem; font-weight: 700; color: var(--text-muted); cursor: pointer; }
+        .type-pill.active { background: linear-gradient(135deg, #818CF8, #6366F1); color: #FFFFFF; border-color: #6366F1; box-shadow: 0 6px 18px rgba(99, 102, 241, 0.35); }
+
+        .uniform-carousel-wrapper { position: relative; margin-bottom: 14px; }
+        .uniform-carousel { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 14px; padding: 2px 2px 10px; scrollbar-width: none; }
+        .uniform-carousel::-webkit-scrollbar { display: none; }
+        .uniform-slide { flex: 0 0 100%; scroll-snap-align: start; }
+        
+        .carousel-indicator-dots { display: flex; justify-content: center; gap: 6px; margin-bottom: 14px; }
+        .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--border-purple); transition: all 0.25s ease; }
+        .dot.active { width: 22px; border-radius: 10px; background: #9333EA; }
+
+        .uniform-display-card { background: var(--pure-white); border: 1.5px solid var(--border-purple); border-radius: 22px; overflow: hidden; position: relative; box-shadow: var(--vivid-shadow); }
+        .uniform-img-box { width: 100%; height: 260px; background: var(--gray-bg); display: flex; justify-content: center; align-items: center; position: relative; cursor: zoom-in; }
+        .uniform-img-box img { width: 100%; height: 100%; object-fit: contain; }
+        .zoom-hint-tag { position: absolute; bottom: 10px; right: 10px; background: rgba(0,0,0, 0.6); color: #FFF; padding: 4px 10px; border-radius: 12px; font-size: 0.65rem; backdrop-filter: blur(6px); }
+
+        .ar-scanner-btn { background: linear-gradient(135deg, #38BDF8, #0284C7); color: #FFF; border: none; padding: 8px 14px; border-radius: 16px; font-size: 0.78rem; font-weight: 700; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 6px; margin: 0 14px 12px; }
+        .ar-scanner-btn:active { transform: scale(0.95); }
+        .scan-laser-line { position: absolute; top: 0; left: 0; width: 100%; height: 4px; background: #38BDF8; box-shadow: 0 0 18px #38BDF8; display: none; z-index: 10; }
+        @keyframes scanMotion { 0% { top: 0%; opacity: 1; } 50% { top: 96%; opacity: 1; } 100% { top: 0%; opacity: 1; } }
+
+        .gender-spec-box { padding: 14px; background: var(--pure-white); }
+        .gender-row { display: flex; align-items: flex-start; gap: 10px; margin-bottom: 12px; padding-bottom: 12px; border-bottom: 1px dashed var(--border-purple); }
+        .gender-row:last-child { margin-bottom: 0; padding-bottom: 0; border-bottom: none; }
+        .gender-icon-avatar { width: 38px; height: 38px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 1.1rem; flex-shrink: 0; }
+        .gender-icon-avatar.male { background: rgba(37, 99, 235, 0.1); color: #2563EB; border: 1px solid rgba(37, 99, 235, 0.3); }
+        .gender-icon-avatar.female { background: rgba(219, 39, 119, 0.1); color: #DB2777; border: 1px solid rgba(219, 39, 119, 0.3); }
+        .gender-desc h5 { font-size: 0.85rem; font-weight: 700; color: var(--text-dark); margin-bottom: 2px; }
+        .gender-desc p { font-size: 0.74rem; color: var(--text-muted); line-height: 1.4; }
+
+        .info-guideline-card, .checklist-card { background: var(--pure-white); border: 1.5px solid var(--border-purple); border-radius: 20px; padding: 14px 16px; margin-bottom: 14px; box-shadow: var(--vivid-shadow); }
+        .info-guideline-card h4, .checklist-card h4 { font-size: 0.88rem; font-weight: 700; color: var(--text-dark); display: flex; align-items: center; gap: 6px; margin-bottom: 10px; }
+        .guideline-item { display: flex; align-items: flex-start; gap: 10px; padding: 8px 10px; border-radius: 12px; background: var(--gray-bg); margin-bottom: 8px; }
+        .guideline-icon { font-size: 1.05rem; margin-top: 2px; flex-shrink: 0; color: #9333EA;}
+        .guideline-text h6 { font-size: 0.78rem; font-weight: 700; color: var(--text-dark); margin-bottom: 2px; }
+        .guideline-text p { font-size: 0.72rem; color: var(--text-muted); line-height: 1.4; }
+
+        .check-item { display: flex; align-items: center; gap: 8px; padding: 8px 10px; border-radius: 12px; background: var(--gray-bg); margin-bottom: 6px; cursor: pointer; }
+        .check-item.checked { background: rgba(16, 185, 129, 0.1); color: #059669; }
+        .check-box-icon { font-size: 1.05rem; color: #C084FC; }
+        .check-item.checked .check-box-icon { color: #059669; }
+        .check-item span { font-size: 0.76rem; font-weight: 600; }
+
+        .like-badge-btn { background: rgba(219, 39, 119, 0.1); border: 1px solid #F472B6; color: #DB2777; padding: 6px 14px; border-radius: 18px; font-size: 0.75rem; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; margin-top: 8px; }
+        .like-badge-btn:active { transform: scale(0.9); }
+
+        /* 7. NEON TOUCH & SHOCKWAVE EFFECTS */
+        .shockwave-ring { position: fixed; border-radius: 50%; border: 3px solid #C084FC; pointer-events: none; animation: shockwaveGrow 0.45s ease-out forwards; z-index: 9999; box-shadow: 0 0 20px rgba(192, 132, 252, 0.8); }
+        @keyframes shockwaveGrow { 0% { width: 0px; height: 0px; opacity: 1; transform: translate(-50%, -50%) scale(0); } 100% { width: 120px; height: 120px; opacity: 0; transform: translate(-50%, -50%) scale(1); } }
+        .neon-particle { position: fixed; width: 8px; height: 8px; border-radius: 50%; pointer-events: none; z-index: 9999; animation: particleFly 0.55s cubic-bezier(0.25, 1, 0.5, 1) forwards; }
+        @keyframes particleFly { 0% { opacity: 1; transform: translate(0, 0) scale(1.2); } 100% { opacity: 0; transform: translate(var(--tx), var(--ty)) scale(0); } }
+
+        /* Toast & Modals */
+        .soft-toast { position: fixed; top: max(20px, env(safe-area-inset-top)); left: 50%; transform: translateX(-50%) translateY(-100px); background: var(--pure-white); border: 2px solid #C084FC; box-shadow: var(--vivid-shadow); padding: 10px 18px; border-radius: 20px; font-size: 0.8rem; font-weight: 700; color: var(--text-dark); z-index: 4000; display: flex; align-items: center; gap: 8px; transition: transform 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
+        .soft-toast.show { transform: translateX(-50%) translateY(0); }
+        .modal-overlay { position: absolute; inset: 0; background: rgba(0,0,0,0.7); backdrop-filter: blur(8px); z-index: 2500; display: none; justify-content: center; align-items: center; padding: 16px; }
+        .modal-overlay.active { display: flex; }
+        .teacher-modal-card { width: 100%; background: var(--pure-white); border: 2px solid #C084FC; border-radius: 28px; padding: 22px 18px; text-align: center; position: relative; box-shadow: var(--vivid-shadow); }
+        .modal-avatar { width: 86px; height: 86px; border-radius: 24px; object-fit: cover; border: 3px solid #C084FC; margin: 0 auto 10px; }
+        .close-modal-btn { position: absolute; top: 14px; right: 14px; width: 28px; height: 28px; border-radius: 50%; background: var(--gray-bg); border: none; font-size: 0.85rem; color: var(--text-dark); cursor: pointer; }
+        .contact-action-btn { background: linear-gradient(135deg, #A855F7, #9333EA); color: #FFFFFF; border: none; padding: 10px 20px; border-radius: 18px; font-size: 0.82rem; font-weight: 600; cursor: pointer; margin-top: 14px; display: inline-flex; align-items: center; gap: 6px; }
+        .img-modal-content { width: 100%; max-height: 80%; object-fit: contain; border-radius: 20px; animation: zoomIn 0.3s ease; }
+        @keyframes zoomIn { from { transform: scale(0.8); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+        .close-img-modal { position: absolute; top: 20px; right: 20px; width: 36px; height: 36px; background: rgba(255, 255, 255, 0.3); color: #FFF; border: none; border-radius: 50%; font-size: 1.1rem; cursor: pointer; }
+
+        /* 8. BOTTOM NAVBAR */
+        .neon-bottom-bar { position: absolute; bottom: 0; left: 0; width: 100%; height: calc(64px + env(safe-area-inset-bottom)); padding-bottom: env(safe-area-inset-bottom); background: var(--nav-bg); backdrop-filter: blur(20px); border-top: 1px solid var(--border-purple); display: flex; justify-content: space-around; align-items: center; z-index: 1000; box-shadow: 0 -4px 20px rgba(0,0,0,0.1); }
+        .bar-link { display: flex; flex-direction: column; align-items: center; gap: 2px; color: var(--text-muted); font-size: 0.7rem; font-weight: 700; cursor: pointer; padding: 6px 12px; border-radius: 14px; }
+        .bar-link.active { color: #9333EA; background: rgba(147, 51, 234, 0.1); }
+        .bar-link i { font-size: 1.2rem; }
+
+        /* 9. MASCOT */
+        .floating-companion { position: absolute; bottom: calc(72px + env(safe-area-inset-bottom)); right: 14px; z-index: 800; display: flex; align-items: flex-end; gap: 6px; }
+        .mascot-speech { background: var(--pure-white); border: 1.5px solid var(--border-purple); border-radius: 16px 16px 2px 16px; padding: 6px 12px; font-size: 0.72rem; font-weight: 600; color: var(--text-dark); box-shadow: var(--vivid-shadow); max-width: 160px; line-height: 1.35; animation: popSpeech 0.3s; }
+        @keyframes popSpeech { from { opacity: 0; transform: scale(0.8) translateY(10px); } to { opacity: 1; transform: scale(1) translateY(0); } }
+        .mochi-bunny { width: 48px; height: 46px; border-radius: 50% 50% 45% 45%; background: radial-gradient(circle at 35% 30%, #FFFFFF 0%, #FAF2FF 60%, #E9D5FF 100%); border: 2px solid #C084FC; box-shadow: 0 6px 18px rgba(168, 85, 247, 0.35); display: flex; flex-direction: column; justify-content: center; align-items: center; cursor: pointer; position: relative; animation: mochiBreathing 3s infinite ease-in-out; }
+        .mochi-ear { position: absolute; top: -10px; width: 10px; height: 18px; background: linear-gradient(135deg, #FFFFFF, #F5E8FF); border: 2px solid #C084FC; border-radius: 50% 50% 30% 30%; }
+        .mochi-ear.left { left: 6px; transform: rotate(-14deg); } .mochi-ear.right { right: 6px; transform: rotate(14deg); }
+        .mochi-ear::after { content: ''; position: absolute; inset: 2px 1.5px; background: #FBCFE8; border-radius: 50%; opacity: 0.85; }
+        .mochi-face { display: flex; flex-direction: column; align-items: center; margin-top: 3px; }
+        .mochi-eyes { display: flex; gap: 10px; margin-bottom: 2px; }
+        .mochi-eye { width: 5px; height: 7px; background: #581C87; border-radius: 50%; position: relative; }
+        .mochi-eye::after { content: ''; position: absolute; top: 1px; right: 1px; width: 2px; height: 2px; background: #FFFFFF; border-radius: 50%; }
+        .mochi-blush { position: absolute; bottom: 3px; width: 8px; height: 4px; background: #F472B6; border-radius: 50%; opacity: 0.7; }
+        .mochi-blush.left { left: -6px; } .mochi-blush.right { right: -6px; }
+        .mochi-mouth { width: 6px; height: 3px; border-bottom: 2px solid #7E22CE; border-radius: 0 0 5px 5px; }
+        @keyframes mochiBreathing { 0%, 100% { transform: translateY(0) scale(1, 1); } 50% { transform: translateY(-7px) scale(1.05, 0.95); } }
+        .mochi-bunny.wiggling { animation: mochiJumpWiggle 0.6s; }
+        @keyframes mochiJumpWiggle { 0% { transform: scale(1, 1) translateY(0); } 30% { transform: scale(1.2, 0.8) translateY(4px); } 60% { transform: scale(0.85, 1.25) translateY(-16px) rotate(-10deg); } 80% { transform: scale(1.05, 0.95) translateY(-6px) rotate(8deg); } 100% { transform: scale(1, 1) translateY(0) rotate(0deg); } }
+
+    </style>
+</head>
+<body>
+
+<div class="device-container">
+    
+    <!-- TOAST -->
+    <div id="appToast" class="soft-toast">
+        <i class="fa-solid fa-bell" style="color: #9333EA;"></i>
+        <span id="toastMessage">การแจ้งเตือน</span>
+    </div>
+
+    <!-- 0. INTRO ANIMATION SCREEN -->
+    <div id="introAnimScreen" class="intro-anim-screen">
+        <div class="pulse-logo-box">
+            <i class="fa-solid fa-bolt-lightning"></i>
+        </div>
+        <div class="intro-text">DBT PULSE</div>
+    </div>
+
+    <!-- 1. CUSTOM LOGIN SCREEN -->
+    <div id="splashScreen" class="splash-screen">
+        <div class="mascot-chibi-box">
+            <div class="marshmallow-bot">
+                <div class="bot-ear left"></div><div class="bot-ear right"></div>
+                <div class="bot-eyes"><div class="bot-eye"></div><div class="bot-eye"></div></div>
+                <div class="bot-blush left"></div><div class="bot-blush right"></div>
+                <div class="bot-mouth"></div>
+            </div>
+        </div>
+        <div class="splash-title">DBT PULSE</div>
+        <p class="splash-sub">แอปพลิเคชันแนะนำแผนกเทคโนโลยีธุรกิจดิจิทัล<br>วิทยาลัยเทคนิคตรัง</p>
+        
+        <div class="login-box">
+            <div class="input-group">
+                <i class="fa-solid fa-user"></i>
+                <input type="text" id="usernameInput" placeholder="ชื่อผู้ใช้งาน (Username)" autocomplete="off">
+            </div>
+            <div class="input-group">
+                <i class="fa-solid fa-lock"></i>
+                <input type="password" id="passwordInput" placeholder="รหัสผ่าน (Password)">
+            </div>
+            <button class="login-submit-btn" onclick="handleLoginSubmit(event, false)">
+                เข้าสู่ระบบ
+                <div class="loading-overlay"><div class="spinner-loader"></div></div>
+            </button>
+            <div class="login-links">
+                <span onclick="triggerNeonEffects(event, '#FF3388'); playTapSound(500); showToast('ระบบสมัครสมาชิกกำลังอยู่ในช่วงพัฒนาจ้า 🛠️')">ยังไม่มีบัญชี? สมัครสมาชิก</span>
+                <span onclick="handleLoginSubmit(event, true)">เข้าใช้งานแบบผู้เยี่ยมชม (Guest)</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- 2. TOP NAVBAR & LIVE TIME -->
+    <div class="neon-navbar">
+        <div class="app-brand" onclick="goToView('home', event, '#9333EA')">
+            <div class="brand-icon-mini"><i class="fa-solid fa-bolt-lightning"></i></div>
+            <div class="brand-name-group">
+                <h1 id="userNameDisplay">DBT PULSE</h1>
+                <div class="live-tag">
+                    <div class="live-indicator"></div>
+                    <span id="liveTime">กำลังโหลด...</span>
+                </div>
+            </div>
+        </div>
+        <div class="nav-actions">
+            <button class="settings-btn" onclick="toggleSettings()"><i class="fa-solid fa-gear"></i></button>
+            <div class="user-profile-pic" id="userProfilePic">
+                <i class="fa-solid fa-user"></i>
+            </div>
+        </div>
+    </div>
+
+    <!-- 3. TICKER BAR -->
+    <div class="neon-ticker-wrapper">
+        <div class="ticker-badge-fixed">
+            <i class="fa-solid fa-bullhorn"></i>
+            <span>ประกาศ</span>
+        </div>
+        <div class="ticker-marquee-container">
+            <div class="ticker-text">
+                🌟 ยินดีต้อนรับสู่แอปพลิเคชัน DBT Pulse • 📢 เปิดรับสมัครนักศึกษาใหม่ ปวช. และ ปวส. ประจำปีการศึกษา 2569 • 🏆 ขอแสดงความยินดีกับผลงานสิ่งประดิษฐ์นวัตกรรมซอฟต์แวร์
+            </div>
+        </div>
+    </div>
+
+    <!-- 4. SETTINGS MODAL -->
+    <div id="settingsModal" class="settings-modal" onclick="if(event.target === this) toggleSettings()">
+        <div class="settings-content">
+            <div class="settings-header">
+                <h3><i class="fa-solid fa-sliders"></i> การตั้งค่า (Settings)</h3>
+                <button class="close-settings" onclick="toggleSettings()"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div class="setting-row">
+                <div class="setting-label"><i class="fa-solid fa-moon"></i> โหมดกลางคืน (Dark Mode)</div>
+                <label class="switch">
+                    <input type="checkbox" id="darkModeToggle" onchange="toggleDarkMode()">
+                    <span class="slider"></span>
+                </label>
+            </div>
+            <div class="setting-row">
+                <div class="setting-label"><i class="fa-solid fa-globe"></i> ภาษา (Language)</div>
+                <div class="lang-toggle">
+                    <button class="lang-btn active" id="btnLangTH" onclick="switchLanguage('TH')">TH</button>
+                    <button class="lang-btn" id="btnLangEN" onclick="switchLanguage('EN')">EN</button>
+                </div>
+            </div>
+            <div class="setting-row" style="margin-top: 20px; justify-content: center; border: none;">
+                <button onclick="logout()" style="padding: 10px 20px; border-radius: 20px; background: #FF2E63; color: #FFF; border: none; font-weight: bold; width: 100%; cursor: pointer;">
+                    ออกจากระบบ (Logout)
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 5. SCROLLABLE APP CONTENT -->
+    <div class="content-scroll">
+        
+        <!-- VIEW: HOME -->
+        <div id="view-home" class="view-pane active">
+            <div class="search-filter-box">
+                <i class="fa-solid fa-magnifying-glass search-icon-inside"></i>
+                <input type="text" id="menuSearchInput" class="search-input" placeholder="ค้นหาข้อมูลหลักสูตร, ครู, ระเบียบ..." onkeyup="filterHomeMenus()">
+            </div>
+
+            <div class="neon-hero-animated">
+                <div class="greeting-badge">
+                    <i class="fa-solid fa-sun" id="greetIcon"></i> <span id="greetText">สวัสดีตอนเช้า</span>
+                </div>
+                <h2 id="homeTitle">ศูนย์รวมสารสนเทศอัจฉริยะ</h2>
+                <p>เชื่อมต่อข้อมูลหลักสูตร กิจกรรม และบุคลากรแบบเรียลไทม์</p>
+            </div>
+
+            <div class="stats-row">
+                <div class="stat-card" onclick="goToView('curriculum', event, '#FF7700')">
+                    <div class="num">8</div>
+                    <div class="lbl">ฟังก์ชันหลัก</div>
+                </div>
+                <div class="stat-card" onclick="goToView('personnel', event, '#A825F8')">
+                    <div class="num">7 ท่าน</div>
+                    <div class="lbl">คณาจารย์</div>
+                </div>
+                <div class="stat-card" onclick="goToView('facilities', event, '#00D084')">
+                    <div class="num">4 ห้อง</div>
+                    <div class="lbl">ห้องแล็บ</div>
+                </div>
+            </div>
+
+            <div class="hub-grid" id="mainMenuGrid">
+                <!-- 8 NEON CARDS (WITH COLORS) -->
+                <div class="neon-card card-about" onclick="goToView('about', event, '#00BAF2')" data-title="แนะนำแผนก ประวัติ วิสัยทัศน์">
+                    <div class="card-icon"><i class="fa-solid fa-landmark"></i></div>
+                    <h4>1. แนะนำแผนก</h4><p>ประวัติและวิสัยทัศน์</p>
+                </div>
+                <div class="neon-card card-curriculum" onclick="goToView('curriculum', event, '#FF7700')" data-title="ข้อมูลหลักสูตร ปวช ปวส 2569">
+                    <div class="card-icon"><i class="fa-solid fa-book-bookmark"></i></div>
+                    <h4>2. ข้อมูลหลักสูตร</h4><p>ปวช. & ปวส. 2569</p>
+                </div>
+                <div class="neon-card card-personnel" onclick="goToView('personnel', event, '#A825F8')" data-title="บุคลากรครู ทำเนียบครูผู้สอน">
+                    <div class="card-icon"><i class="fa-solid fa-users"></i></div>
+                    <h4>3. บุคลากรครู</h4><p>ทำเนียบครูผู้สอน</p>
+                </div>
+                <div class="neon-card card-facilities" onclick="goToView('facilities', event, '#00D084')" data-title="ห้องปฏิบัติการ ศูนย์คอมพิวเตอร์">
+                    <div class="card-icon"><i class="fa-solid fa-microchip"></i></div>
+                    <h4>4. ห้องปฏิบัติการ</h4><p>ศูนย์คอมพิวเตอร์</p>
+                </div>
+                <div class="neon-card card-news" onclick="goToView('news', event, '#FF3388')" data-title="ข่าวสาร กิจกรรม อัปเดต">
+                    <div class="card-icon"><i class="fa-solid fa-bullhorn"></i></div>
+                    <h4>5. ข่าวสาร/กิจกรรม</h4><p>อัปเดตเรียลไทม์</p>
+                </div>
+                <div class="neon-card card-achieve" onclick="goToView('achievements', event, '#FFAA00')" data-title="ผลงานดีเด่น รางวัล นวัตกรรม">
+                    <div class="card-icon"><i class="fa-solid fa-trophy"></i></div>
+                    <h4>6. ผลงานดีเด่น</h4><p>รางวัล & นวัตกรรม</p>
+                </div>
+                <div class="neon-card card-uniform" onclick="goToView('uniform', event, '#6366F1')" data-title="เครื่องแต่งกาย ระเบียบชุด ปวช ปวส พละ สูท ช็อป">
+                    <div class="card-icon"><i class="fa-solid fa-shirt"></i></div>
+                    <h4>7. เครื่องแต่งกาย</h4><p>ระเบียบชุดนักศึกษา</p>
+                </div>
+                <div class="neon-card card-contact" onclick="goToView('contact', event, '#FF2E63')" data-title="ช่องทางติดต่อ อาคารเรียน 5 โซเชียล">
+                    <div class="card-icon"><i class="fa-solid fa-location-dot"></i></div>
+                    <h4>8. ช่องทางติดต่อ</h4><p>อาคารเรียน 5 & โซเชียล</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- VIEW: PERSONNEL -->
+        <div id="view-personnel" class="view-pane">
+            <div class="subpage-nav-header">
+                <button class="back-nav-btn" onclick="goToView('home', event, '#9333EA')"><i class="fa-solid fa-chevron-left"></i> กลับหน้าหลัก</button>
+            </div>
+            <div class="filter-pills-row">
+                <div class="pill-btn active" onclick="filterTeacherRole('all', this)">ทั้งหมด</div>
+                <div class="pill-btn" onclick="filterTeacherRole('head', this)">หัวหน้าแผนก</div>
+                <div class="pill-btn" onclick="filterTeacherRole('official', this)">ข้าราชการครู</div>
+                <div class="pill-btn" onclick="filterTeacherRole('contract', this)">ครูอัตราจ้าง</div>
+            </div>
+            <div id="teacherListContainer">
+                <div class="category-header teacher-group-head"><i class="fa-solid fa-crown"></i> หัวหน้าแผนกวิชา</div>
+                <div class="teacher-box teacher-item-head" onclick="showTeacher('นายชูเกียรติ คันฉ่อง', 'หัวหน้าแผนกวิชาฯ', 't1.png', 'chukiat_kunchong@technictrang.ac.th', 'fahsaitrang', event)">
+                    <img src="t1.png" alt="นายชูเกียรติ คันฉ่อง" class="teacher-avatar">
+                    <div class="teacher-details"><h4>นายชูเกียรติ คันฉ่อง</h4><p>หัวหน้าแผนกวิชาฯ</p><span class="badge-pos">ครู ชำนาญการพิเศษ</span></div>
+                </div>
+
+                <div class="category-header teacher-group-official"><i class="fa-solid fa-graduation-cap"></i> ข้าราชการครู</div>
+                <div class="teacher-box teacher-item-official" onclick="showTeacher('นางทิพย์วดี พัฒนา', 'ข้าราชการครู', 't2.png', 'tipwadeep@hotmail.com', 'Tipwadee Pattana', event)">
+                    <img src="t2.png" alt="นางทิพย์วดี พัฒนา" class="teacher-avatar">
+                    <div class="teacher-details"><h4>นางทิพย์วดี พัฒนา</h4><p>ข้าราชการครู</p><span class="badge-pos">ครู ชำนาญการพิเศษ</span></div>
+                </div>
+                <div class="teacher-box teacher-item-official" onclick="showTeacher('นางอัษฎาพร บุญเมือง', 'ข้าราชการครู', 't3.png', 'asdaporn.bg@technictrang.ac.th', '-', event)">
+                    <img src="t3.png" alt="นางอัษฎาพร บุญเมือง" class="teacher-avatar">
+                    <div class="teacher-details"><h4>นางอัษฎาพร บุญเมือง</h4><p>ข้าราชการครู</p><span class="badge-pos">ครู ชำนาญการพิเศษ</span></div>
+                </div>
+                <div class="teacher-box teacher-item-official" onclick="showTeacher('นางจุฑามาศ คันฉ่อง', 'ข้าราชการครู', 't4.png', 'juthamas.pim@technictrang.ac.th', '-', event)">
+                    <img src="t4.png" alt="นางจุฑามาศ คันฉ่อง" class="teacher-avatar">
+                    <div class="teacher-details"><h4>นางจุฑามาศ คันฉ่อง</h4><p>ข้าราชการครู</p><span class="badge-pos">ครู ชำนาญการพิเศษ</span></div>
+                </div>
+                <div class="teacher-box teacher-item-official" onclick="showTeacher('นางสาววิมลวรรณ ซ้ายเสน', 'ข้าราชการครู', 't5.png', 'wimolwan2301@gmail.com', '0878831922', event)">
+                    <img src="t5.png" alt="นางสาววิมลวรรณ ซ้ายเสน" class="teacher-avatar">
+                    <div class="teacher-details"><h4>นางสาววิมลวรรณ ซ้ายเสน</h4><p>ข้าราชการครู</p><span class="badge-pos">ครู ชำนาญการการพิเศษ</span></div>
+                </div>
+                <div class="teacher-box teacher-item-official" onclick="showTeacher('นายนภัทร สุขสวัสดิ์', 'ครูที่ปรึกษาโครงงาน', 't6.png', 'Naphat.s@technictrang.ac.th', '3838406', event)">
+                    <img src="t6.png" alt="นายนภัทร สุขสวัสดิ์" class="teacher-avatar">
+                    <div class="teacher-details"><h4>นายนภัทร สุขสวัสดิ์</h4><p>ข้าราชการครู</p><span class="badge-pos">ครู ชำนาญการการพิเศษ</span></div>
+                </div>
+
+                <div class="category-header teacher-group-contract"><i class="fa-solid fa-briefcase"></i> ครูอัตราจ้าง</div>
+                <div class="teacher-box teacher-item-contract" onclick="showTeacher('นายอภิสิทธิ์ บุรินทรวรวิทย์', 'ครูอัตราจ้าง', 't7.png', 'aphisit.b@technictrang.ac.th', '-', event)">
+                    <img src="t7.png" alt="นายอภิสิทธิ์ บุรินทรวรวิทย์" class="teacher-avatar">
+                    <div class="teacher-details"><h4>นายอภิสิทธิ์ บุรินทรวรวิทย์</h4><p>แผนกวิชาเทคโนโลยีธุรกิจดิจิทัล</p><span class="badge-pos">ครูอัตราจ้าง</span></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- VIEW: UNIFORM (SWIPEABLE HORIZONTAL CAROUSEL) -->
+        <div id="view-uniform" class="view-pane">
+            <div class="subpage-nav-header">
+                <button class="back-nav-btn" onclick="goToView('home', event, '#818CF8')"><i class="fa-solid fa-chevron-left"></i> กลับหน้าหลัก</button>
+            </div>
+            
+            <div class="glass-detail-card" style="border-left: 5px solid #818CF8; margin-bottom: 10px;">
+                <span class="badge" style="background: #818CF8; color: #FFF; font-size: 0.65rem; padding: 2px 8px; border-radius: 8px;">DRESS CODE HUB</span>
+                <h3 style="margin-top: 4px;"><i class="fa-solid fa-shirt" style="color: #818CF8;"></i> ระเบียบการแต่งกาย แผนกฯ</h3>
+                <p style="color: var(--text-muted);">เลื่อนซ้าย-ขวา เพื่อดูชุดแต่ละประเภท หรือกดเลือกจากแท็บด้านล่าง</p>
+            </div>
+
+            <div class="gender-filter-toggle">
+                <div class="gender-toggle-btn active" id="btnFilterAll" onclick="filterGender('all', this)"><i class="fa-solid fa-users"></i> ทั้งหมด</div>
+                <div class="gender-toggle-btn" id="btnFilterMale" onclick="filterGender('male', this)"><i class="fa-solid fa-mars"></i> ชาย</div>
+                <div class="gender-toggle-btn" id="btnFilterFemale" onclick="filterGender('female', this)"><i class="fa-solid fa-venus"></i> หญิง</div>
+            </div>
+
+            <div class="uniform-type-pills" id="uniformTabsNav">
+                <div class="type-pill active" onclick="scrollToUniformSlide(0, this)">🎓 ชุด ปวช.</div>
+                <div class="type-pill" onclick="scrollToUniformSlide(1, this)">👔 ชุด ปวส.</div>
+                <div class="type-pill" onclick="scrollToUniformSlide(2, this)">🏃 ชุดพละ</div>
+                <div class="type-pill" onclick="scrollToUniformSlide(3, this)">🤵 ชุดสูท DBT</div>
+                <div class="type-pill" onclick="scrollToUniformSlide(4, this)">🛠️ ชุดช็อป DBT</div>
+            </div>
+
+            <div class="uniform-carousel-wrapper">
+                <div class="uniform-carousel" id="uniformCarousel" onscroll="handleUniformCarouselScroll()">
+                    <!-- 1. ชุด ปวช. -->
+                    <div class="uniform-slide">
+                        <div class="uniform-display-card">
+                            <div class="scan-laser-line" id="laser-pvc"></div>
+                            <div class="uniform-img-box" onclick="openImageZoom('uniform_pvc.jpg')">
+                                <img src="uniform_pvc.jpg" alt="ชุดนักเรียน ปวช.">
+                                <div class="zoom-hint-tag"><i class="fa-solid fa-magnifying-glass-plus"></i> แตะเพื่อซูม</div>
+                            </div>
+                            <button class="ar-scanner-btn" onclick="startScanAnimation('pvc')">
+                                <i class="fa-solid fa-barcode"></i> จำลองสแกนตรวจระเบียบชุด ปวช.
+                            </button>
+                            <div class="gender-spec-box">
+                                <div class="gender-row gender-block male-block">
+                                    <div class="gender-icon-avatar male"><i class="fa-solid fa-mars"></i></div>
+                                    <div class="gender-desc">
+                                        <h5>นักเรียนชาย (ปวช.)</h5>
+                                        <p>• <strong>เสื้อ:</strong> เสื้อเชิ้ตสีขาวแขนสั้น ผ่าอกตลอด ติดกระดุมสีขาว<br>
+                                           • <strong>กางเกง:</strong> กางเกงขายาวทรงกระบอกสีดำหรือสีกรมท่า ไม่มีลวดลาย<br>
+                                           • <strong>เข็มขัด:</strong> เข็มขัดหนังสีดำ หัวเข็มขัดตราสัญลักษณ์อาชีวศึกษา<br>
+                                           • <strong>รองเท้า/ถุงเท้า:</strong> รองเท้าผ้าใบหรือรองเท้าหนังสีดำหุ้มส้น ถุงเท้าสีดำล้วน</p>
+                                    </div>
+                                </div>
+                                <div class="gender-row gender-block female-block">
+                                    <div class="gender-icon-avatar female"><i class="fa-solid fa-venus"></i></div>
+                                    <div class="gender-desc">
+                                        <h5>นักเรียนหญิง (ปวช.)</h5>
+                                        <p>• <strong>เสื้อ:</strong> เสื้อสีขาวคอปกกะลาสีหรือเสื้อเชิ้ตสีขาว ติดเข็มเครื่องหมายสังกัด<br>
+                                           • <strong>กระโปรง:</strong> กระโปรงสีดำความยาวคลุมเข่าเรียบร้อย ไม่ผ่าข้างสูง<br>
+                                           • <strong>รองเท้า/ถุงเท้า:</strong> รองเท้าคัทชูสีดำแบบหุ้มส้น ไม่มีลวดลาย</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 2. ชุด ปวส. -->
+                    <div class="uniform-slide">
+                        <div class="uniform-display-card">
+                            <div class="scan-laser-line" id="laser-pws"></div>
+                            <div class="uniform-img-box" onclick="openImageZoom('uniform_pws.jpg')">
+                                <img src="uniform_pws.jpg" alt="ชุดนักศึกษา ปวส.">
+                                <div class="zoom-hint-tag"><i class="fa-solid fa-magnifying-glass-plus"></i> แตะเพื่อซูม</div>
+                            </div>
+                            <button class="ar-scanner-btn" onclick="startScanAnimation('pws')">
+                                <i class="fa-solid fa-barcode"></i> จำลองสแกนตรวจระเบียบชุด ปวส.
+                            </button>
+                            <div class="gender-spec-box">
+                                <div class="gender-row gender-block male-block">
+                                    <div class="gender-icon-avatar male"><i class="fa-solid fa-mars"></i></div>
+                                    <div class="gender-desc">
+                                        <h5>นักศึกษาชาย (ปวส.)</h5>
+                                        <p>• <strong>เสื้อ:</strong> เสื้อเชิ้ตสีขาวแขนสั้นหรือยาว (ผูกเนกไทตามกำหนด)<br>
+                                           • <strong>กางเกง:</strong> กางเกงขายาวสีดำทรงสุภาพ<br>
+                                           • <strong>เข็มขัด/รองเท้า:</strong> เข็มขัดหนังสีดำและรองเท้าหนังสีดำ</p>
+                                    </div>
+                                </div>
+                                <div class="gender-row gender-block female-block">
+                                    <div class="gender-icon-avatar female"><i class="fa-solid fa-venus"></i></div>
+                                    <div class="gender-desc">
+                                        <h5>นักศึกษาหญิง (ปวส.)</h5>
+                                        <p>• <strong>เสื้อ:</strong> เสื้อเชิ้ตสีขาว ติดเข็มเครื่องหมายสังกัดและป้ายชื่อ<br>
+                                           • <strong>กระโปรง:</strong> กระโปรงสีดำความยาวคลุมเข่าเรียบร้อย ไม่ผ่าข้างสูง<br>
+                                           • <strong>รองเท้า/ถุงเท้า:</strong> รองเท้าคัทชูสีดำแบบหุ้มส้น ไม่มีลวดลาย</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 3. ชุดพละ -->
+                    <div class="uniform-slide">
+                        <div class="uniform-display-card">
+                            <div class="scan-laser-line" id="laser-sport"></div>
+                            <div class="uniform-img-box" onclick="openImageZoom('uniform_sport.jpg')">
+                                <img src="uniform_sport.jpg" alt="ชุดพละ วิทยาลัยเทคนิคตรัง">
+                                <div class="zoom-hint-tag"><i class="fa-solid fa-magnifying-glass-plus"></i> แตะเพื่อซูม</div>
+                            </div>
+                            <button class="ar-scanner-btn" onclick="startScanAnimation('sport')">
+                                <i class="fa-solid fa-barcode"></i> จำลองสแกนตรวจระเบียบชุดพละ
+                            </button>
+                            <div class="gender-spec-box">
+                                <div class="gender-row gender-block male-block">
+                                    <div class="gender-icon-avatar male"><i class="fa-solid fa-mars"></i></div>
+                                    <div class="gender-desc">
+                                        <h5>นักเรียน/นักศึกษาชาย</h5>
+                                        <p>• <strong>เสื้อพละ:</strong> โปโลคอปกขาว ตัวเสื้อสีแดงเลือดหมู แถบโค้งสีขาว ปักตรา<br>
+                                           • <strong>กางเกง:</strong> กางเกงวอร์มขายาวสีกรมท่า แถบข้างสีแดงเลือดหมู<br>
+                                           • <strong>รองเท้า:</strong> รองเท้าผ้าใบสีดำล้วนหรือสีสุภาพ</p>
+                                    </div>
+                                </div>
+                                <div class="gender-row gender-block female-block">
+                                    <div class="gender-icon-avatar female"><i class="fa-solid fa-venus"></i></div>
+                                    <div class="gender-desc">
+                                        <h5>นักเรียน/นักศึกษาหญิง</h5>
+                                        <p>• <strong>เสื้อพละ:</strong> โปโลคอปกขาว ตัวเสื้อสีแดงเลือดหมู แถบโค้งสีขาว ปักตรา<br>
+                                           • <strong>กางเกง:</strong> กางเกงวอร์มขายาวสีกรมท่า แถบข้างสีแดงเลือดหมู ทรงพอดีตัว<br>
+                                           • <strong>รองเท้า:</strong> รองเท้าผ้าใบสีขาวล้วนหรือสีสุภาพ ถุงเท้าสั้นขาว</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 4. ชุดสูท -->
+                    <div class="uniform-slide">
+                        <div class="uniform-display-card">
+                            <div class="scan-laser-line" id="laser-suit"></div>
+                            <div class="uniform-img-box" onclick="openImageZoom('uniform_suit.jpg')">
+                                <img src="uniform_suit.jpg" alt="ชุดสูททางการ">
+                                <div class="zoom-hint-tag"><i class="fa-solid fa-magnifying-glass-plus"></i> แตะเพื่อซูม</div>
+                            </div>
+                            <button class="ar-scanner-btn" onclick="startScanAnimation('suit')">
+                                <i class="fa-solid fa-barcode"></i> จำลองสแกนตรวจระเบียบชุดสูท
+                            </button>
+                            <div class="gender-spec-box">
+                                <div class="gender-row gender-block male-block">
+                                    <div class="gender-icon-avatar male"><i class="fa-solid fa-mars"></i></div>
+                                    <div class="gender-desc">
+                                        <h5>นักเรียน/นักศึกษาชาย (ชุดสูท)</h5>
+                                        <p>• <strong>เสื้อสูท:</strong> สีดำ ปักตราสัญลักษณ์ DBT อกซ้าย<br>
+                                           • <strong>เนกไท:</strong> สีชมพูบานเย็น ลายริ้วเฉียง<br>
+                                           • <strong>กางเกง/รองเท้า:</strong> สแล็คดำ, คัทชูหนังสีดำผูกเชือก</p>
+                                    </div>
+                                </div>
+                                <div class="gender-row gender-block female-block">
+                                    <div class="gender-icon-avatar female"><i class="fa-solid fa-venus"></i></div>
+                                    <div class="gender-desc">
+                                        <h5>นักเรียน/นักศึกษาหญิง (ชุดสูท)</h5>
+                                        <p>• <strong>เสื้อสูท:</strong> สีดำเข้ารูป ปักตราสัญลักษณ์ DBT อกซ้าย<br>
+                                           • <strong>เนกไท:</strong> เนกไทสั้นสีชมพูบานเย็น ลายริ้วเฉียง<br>
+                                           • <strong>กระโปรง/รองเท้า:</strong> ทรงสอบสีดำคลุมเข่า, คัทชูหนังสีดำหุ้มส้น</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 5. ชุดช็อป -->
+                    <div class="uniform-slide">
+                        <div class="uniform-display-card">
+                            <div class="scan-laser-line" id="laser-shop"></div>
+                            <div class="uniform-img-box" onclick="openImageZoom('uniform_shop.jpg')">
+                                <img src="uniform_shop.jpg" alt="ชุดช็อป">
+                                <div class="zoom-hint-tag"><i class="fa-solid fa-magnifying-glass-plus"></i> แตะเพื่อซูม</div>
+                            </div>
+                            <button class="ar-scanner-btn" onclick="startScanAnimation('shop')">
+                                <i class="fa-solid fa-barcode"></i> จำลองสแกนตรวจระเบียบชุดช็อป
+                            </button>
+                            <div class="gender-spec-box">
+                                <div class="gender-row gender-block male-block">
+                                    <div class="gender-icon-avatar male"><i class="fa-solid fa-mars"></i></div>
+                                    <div class="gender-desc">
+                                        <h5>นักเรียน/นักศึกษาชาย (ชุดช็อป)</h5>
+                                        <p>• <strong>เสื้อช็อป:</strong> สีฟ้าสดใส ปักชื่อและโลโก้ DBT สวมเสื้อยืดดำด้านใน<br>
+                                           • <strong>กางเกง/รองเท้า:</strong> สแล็คดำ, คัทชูหรือหุ้มส้นดำ</p>
+                                    </div>
+                                </div>
+                                <div class="gender-row gender-block female-block">
+                                    <div class="gender-icon-avatar female"><i class="fa-solid fa-venus"></i></div>
+                                    <div class="gender-desc">
+                                        <h5>นักเรียน/นักศึกษาหญิง (ชุดช็อป)</h5>
+                                        <p>• <strong>เสื้อช็อป:</strong> สีฟ้าสดใส ปักชื่อและโลโก้ DBT สวมเสื้อยืดดำด้านใน<br>
+                                           • <strong>กางเกง/รองเท้า:</strong> สแล็คดำหรือกระโปรงทรงสอบ, คัทชูหรือหุ้มส้นดำ</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <div class="carousel-indicator-dots" id="carouselDots">
+                <div class="dot active"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div>
+            </div>
+
+            <div class="info-guideline-card">
+                <h4><i class="fa-solid fa-circle-info" style="color: #9333EA;"></i> ทรงผมและข้อปฏิบัติเพิ่มเติม</h4>
+                <div class="guideline-item">
+                    <i class="fa-solid fa-user-tie guideline-icon"></i>
+                    <div class="guideline-text"><h6>นักเรียนชาย</h6><p>ตัดผมทรงรองทรงสูงหรือสุภาพ ห้ามย้อมสีผม ห้ามไว้หนวดเคราหรือเจาะหู</p></div>
+                </div>
+                <div class="guideline-item">
+                    <i class="fa-solid fa-user guideline-icon" style="color: #DB2777;"></i>
+                    <div class="guideline-text"><h6>นักเรียน/นักศึกษาหญิง</h6><p>รวบผมให้เรียบร้อยหากผมยาว ห้ามย้อมสีผมผิดระเบียบ</p></div>
+                </div>
+                <div class="guideline-item">
+                    <i class="fa-solid fa-store guideline-icon" style="color: #10B981;"></i>
+                    <div class="guideline-text"><h6>ชุดปฏิบัติการ/ชุดพละ</h6><p>หาซื้อได้ที่งานส่งเสริมผลิตการค้าและประกอบของวิทยาลัย</p></div>
+                </div>
+            </div>
+
+            <div class="checklist-card">
+                <h4><i class="fa-solid fa-circle-check" style="color: #10B981;"></i> เช็กลิสต์ความพร้อมก่อนออกจากบ้าน</h4>
+                <div class="check-item" onclick="toggleCheckItem(this)"><i class="fa-regular fa-square check-box-icon"></i><span>เครื่องแบบถูกต้องตามระเบียบ</span></div>
+                <div class="check-item" onclick="toggleCheckItem(this)"><i class="fa-regular fa-square check-box-icon"></i><span>ป้ายชื่อ / เข็มตราสัญลักษณ์</span></div>
+                <div class="check-item" onclick="toggleCheckItem(this)"><i class="fa-regular fa-square check-box-icon"></i><span>เข็มขัดและหัวเข็มขัดถูกระเบียบ</span></div>
+                <div class="check-item" onclick="toggleCheckItem(this)"><i class="fa-regular fa-square check-box-icon"></i><span>ตรวจทรงผมและสุขอนามัย</span></div>
+                <div class="check-item" onclick="toggleCheckItem(this)"><i class="fa-regular fa-square check-box-icon"></i><span>รองเท้าและถุงเท้าถูกต้อง</span></div>
+            </div>
+        </div>
+
+        <!-- VIEW: ABOUT, CURRICULUM, FACILITIES, NEWS, ACHIEVEMENTS, CONTACT -->
+        <div id="view-about" class="view-pane"><div class="subpage-nav-header"><button class="back-nav-btn" onclick="goToView('home', event, '#00BAF2')"><i class="fa-solid fa-chevron-left"></i> กลับหน้าหลัก</button></div><div class="glass-detail-card" style="border-left: 5px solid #00BAF2;"><h3><i class="fa-solid fa-shield-halved" style="color: #00BAF2;"></i> ประวัติความเป็นมา</h3><p>แผนกวิชาเทคโนโลยีธุรกิจดิจิทัล วิทยาลัยเทคนิคตรัง มุ่งผลิตกำลังคนวิชาชีพที่มีสมรรถนะสูงด้านเทคโนโลยีดิจิทัล นวัตกรรม และการจัดการธุรกิจสมัยใหม่</p></div><div class="glass-detail-card"><h3><i class="fa-solid fa-eye" style="color: #00BAF2;"></i> วิสัยทัศน์ (Vision)</h3><p>"มุ่งมั่นเป็นผู้นำในการผลิตและพัฒนากำลังคนด้านเทคโนโลยีธุรกิจดิจิทัลที่มีคุณภาพ มีคุณธรรม และก้าวล้ำในระดับสากล"</p></div></div>
+        <div id="view-curriculum" class="view-pane"><div class="subpage-nav-header"><button class="back-nav-btn" onclick="goToView('home', event, '#FF7700')"><i class="fa-solid fa-chevron-left"></i> กลับหน้าหลัก</button></div><div class="glass-detail-card" style="border-left: 5px solid #FF7700;"><h3><i class="fa-solid fa-graduation-cap" style="color: #FF7700;"></i> ระดับ ปวช. (3 ปี)</h3><p>เน้นทักษะ: กราฟิกดีไซน์, การสร้างเว็บไซต์, การตลาดออนไลน์, การประมวลผลข้อมูล และคอมพิวเตอร์ธุรกิจ</p></div><div class="glass-detail-card"><h3><i class="fa-solid fa-user-graduate" style="color: #FF7700;"></i> ระดับ ปวส. (2 ปี)</h3><p>เน้นทักษะ: การพัฒนาโมบายแอปพลิเคชัน, Cloud Database, Internet of Things (IoT) และ Data Analytics</p></div></div>
+        <div id="view-facilities" class="view-pane"><div class="subpage-nav-header"><button class="back-nav-btn" onclick="goToView('home', event, '#00D084')"><i class="fa-solid fa-chevron-left"></i> กลับหน้าหลัก</button></div><div class="glass-detail-card" style="border-left: 5px solid #00D084;"><h3><i class="fa-solid fa-desktop" style="color: #00D084;"></i> ห้องปฏิบัติการ 1 - 4</h3><p>เครื่องคอมพิวเตอร์สเปกสูง Core i7 / RAM 16GB พร้อมซอฟต์แวร์มาตรฐานสำหรับการเขียนโค้ด งานกราฟิก และพัฒนานวัตกรรม</p></div><div class="glass-detail-card"><h3><i class="fa-solid fa-wifi" style="color: #00D084;"></i> ระบบเครือข่ายความเร็วสูง</h3><p>อินเทอร์เน็ต Fiber Optic และ Local Server จำลองสำหรับทดสอบระบบแอปพลิเคชัน</p></div></div>
+        <div id="view-news" class="view-pane"><div class="subpage-nav-header"><button class="back-nav-btn" onclick="goToView('home', event, '#FF3388')"><i class="fa-solid fa-chevron-left"></i> กลับหน้าหลัก</button></div><div class="glass-detail-card" style="border-left: 5px solid #FF3388;"><span class="badge" style="background: #FF3388; color: #FFF; font-size: 0.65rem; padding: 2px 8px; border-radius: 6px;">HOT NEWS</span><h3 style="margin-top: 6px;">เปิดตัวแอปพลิเคชัน DBT Pulse</h3><p>ผลงานพัฒนาแอปพลิเคชันแนะนำแผนก โดย นายทิโมธี ศิริรัตน์ และ นางสาวจิรนันท์ เนียมรัตน์</p><button class="like-badge-btn" onclick="addLike(this, event)"><i class="fa-solid fa-heart"></i> ถูกใจผลงาน (<span class="like-cnt">248</span>)</button></div><div class="glass-detail-card"><h3>ตารางสอบปลายภาคเรียนที่ 1/2569</h3><p>กำหนดการวัดผลประเมินผลสมรรถนะวิชาชีพประจำภาคเรียน</p></div></div>
+        <div id="view-achievements" class="view-pane"><div class="subpage-nav-header"><button class="back-nav-btn" onclick="goToView('home', event, '#FFAA00')"><i class="fa-solid fa-chevron-left"></i> กลับหน้าหลัก</button></div><div class="glass-detail-card" style="border-left: 5px solid #FFAA00;"><h3><i class="fa-solid fa-medal" style="color: #FFAA00;"></i> สิ่งประดิษฐ์และนวัตกรรมดิจิทัล</h3><p>โครงงานแอปพลิเคชัน DBT Pulse ได้รับคัดเลือกนำเสนอผลงานสิ่งประดิษฐ์คนรุ่นใหม่ ประจำปีการศึกษา 2569</p></div></div>
+        <div id="view-contact" class="view-pane"><div class="subpage-nav-header"><button class="back-nav-btn" onclick="goToView('home', event, '#FF2E63')"><i class="fa-solid fa-chevron-left"></i> กลับหน้าหลัก</button></div><div class="glass-detail-card" style="border-left: 5px solid #FF2E63;"><h3><i class="fa-solid fa-building" style="color: #FF2E63;"></i> ที่ตั้งแผนกวิชา</h3><p>อาคาร 5 แผนกวิชาเทคโนโลยีธุรกิจดิจิทัล วิทยาลัยเทคนิคตรัง ต.ทับเที่ยง อ.เมือง จ.ตรัง 92000</p></div><div class="glass-detail-card"><h3><i class="fa-solid fa-address-book" style="color: #FF2E63;"></i> ข้อมูลการติดต่อ</h3><p style="margin-bottom: 6px;"><i class="fa-brands fa-facebook" style="color: #9333EA;"></i> FB: เทคโนโลยีธุรกิจดิจิทัล วท.ตรัง</p><p style="margin-bottom: 6px;"><i class="fa-solid fa-phone" style="color: #9333EA;"></i> โทรศัพท์: 075-218-189</p><p><i class="fa-solid fa-globe" style="color: #9333EA;"></i> เว็บไซต์: www.trangtech.ac.th</p></div></div>
+
+    </div>
+
+    <!-- Mochi Mascot -->
+    <div class="floating-companion" id="floatingCompanion">
+        <div class="mascot-speech" id="mascotSpeech">ยินดีต้อนรับสู่ DBT Pulse น้า ✨</div>
+        <div class="mochi-bunny" id="mochiBunnyAvatar" onclick="talkMascot(event)">
+            <div class="mochi-ear left"></div><div class="mochi-ear right"></div>
+            <div class="mochi-face">
+                <div class="mochi-eyes"><div class="mochi-eye"></div><div class="mochi-eye"></div></div>
+                <div class="mochi-blush left"></div><div class="mochi-blush right"></div>
+                <div class="mochi-mouth"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modals -->
+    <div id="imageZoomModal" class="img-modal-overlay" onclick="closeImageZoom()">
+        <button class="close-img-modal" onclick="closeImageZoom()"><i class="fa-solid fa-xmark"></i></button>
+        <img id="zoomedImageTag" src="" alt="Zoom" class="img-modal-content" onclick="event.stopPropagation()">
+    </div>
+
+    <div id="teacherModal" class="modal-overlay" onclick="closeTeacherModal(event)">
+        <div class="teacher-modal-card" onclick="event.stopPropagation()">
+            <button class="close-modal-btn" onclick="closeTeacherModalDirect()"><i class="fa-solid fa-xmark"></i></button>
+            <img id="mAvatar" src="" alt="Teacher" class="modal-avatar">
+            <h3 id="mName" style="font-size: 1rem; font-weight: 700; color: var(--text-dark);"></h3>
+            <p id="mPos" style="font-size: 0.75rem; color: #9333EA; margin-bottom: 10px;"></p>
+            <div style="background: var(--gray-bg); border-radius: 14px; padding: 10px; text-align: left; font-size: 0.78rem; border: 1.5px solid var(--border-purple);">
+                <p style="margin-bottom: 4px; color: var(--text-dark);"><strong><i class="fa-solid fa-envelope" style="color: #9333EA;"></i> อีเมล:</strong> <span id="mEmail"></span></p>
+                <p style="color: var(--text-dark);"><strong><i class="fa-brands fa-line" style="color: #16A34A;"></i> Line ID:</strong> <span id="mLine"></span></p>
+            </div>
+            <button class="contact-action-btn" onclick="showToast('ฟังก์ชันแชทกำลังปรับปรุงจ้า 🛠️')">
+                <i class="fa-solid fa-paper-plane"></i> ส่งข้อความ / ติดต่อครู
+            </button>
+        </div>
+    </div>
+
+    <!-- FIXED FLOATING BOTTOM NAVBAR -->
+    <div class="neon-bottom-bar">
+        <div class="bar-link active" onclick="goToView('home', event, '#9333EA')">
+            <i class="fa-solid fa-house"></i><span>หน้าหลัก</span>
+        </div>
+        <div class="bar-link" onclick="goToView('curriculum', event, '#FF7700')">
+            <i class="fa-solid fa-book-bookmark"></i><span>หลักสูตร</span>
+        </div>
+        <div class="bar-link" onclick="goToView('personnel', event, '#A825F8')">
+            <i class="fa-solid fa-users"></i><span>บุคลากร</span>
+        </div>
+        <div class="bar-link" onclick="goToView('uniform', event, '#6366F1')">
+            <i class="fa-solid fa-shirt"></i><span>แต่งกาย</span>
+        </div>
+        <div class="bar-link" onclick="goToView('contact', event, '#FF2E63')">
+            <i class="fa-solid fa-envelope"></i><span>ติดต่อ</span>
+        </div>
+    </div>
+
+</div>
+
+<script>
+    // --- Audio Functions ---
+    let audioCtx = null;
+    function getAudioContext() {
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+        return audioCtx;
+    }
+
+    function playLaunchSound() {
+        try {
+            const ctx = getAudioContext(); const now = ctx.currentTime;
+            const freqs = [523.25, 659.25, 783.99, 1046.50]; 
+            freqs.forEach((f, idx) => {
+                const osc = ctx.createOscillator(); const gain = ctx.createGain();
+                osc.type = 'sine'; osc.frequency.setValueAtTime(f, now + idx * 0.08);
+                gain.gain.setValueAtTime(0.001, now + idx * 0.08);
+                gain.gain.exponentialRampToValueAtTime(0.18, now + idx * 0.08 + 0.02);
+                gain.gain.exponentialRampToValueAtTime(0.0001, now + idx * 0.08 + 0.6);
+                osc.connect(gain); gain.connect(ctx.destination);
+                osc.start(now + idx * 0.08); osc.stop(now + idx * 0.08 + 0.65);
+            });
+        } catch (e) {}
+    }
+
+    function playTapSound(freq = 620) {
+        try {
+            const ctx = getAudioContext(); const now = ctx.currentTime;
+            const osc = ctx.createOscillator(); const gain = ctx.createGain();
+            osc.type = 'sine'; osc.frequency.setValueAtTime(freq, now);
+            osc.frequency.exponentialRampToValueAtTime(freq * 1.5, now + 0.05);
+            gain.gain.setValueAtTime(0.12, now); gain.gain.exponentialRampToValueAtTime(0.001, now + 0.08);
+            osc.connect(gain); gain.connect(ctx.destination);
+            osc.start(now); osc.stop(now + 0.09);
+        } catch (e) {}
+    }
+
+    function playMascotSound() {
+        try {
+            const ctx = getAudioContext(); const now = ctx.currentTime;
+            const osc = ctx.createOscillator(); const gain = ctx.createGain();
+            osc.type = 'triangle'; osc.frequency.setValueAtTime(450, now);
+            osc.frequency.exponentialRampToValueAtTime(900, now + 0.12);
+            gain.gain.setValueAtTime(0.15, now); gain.gain.exponentialRampToValueAtTime(0.001, now + 0.22);
+            osc.connect(gain); gain.connect(ctx.destination);
+            osc.start(now); osc.stop(now + 0.24);
+        } catch (e) {}
+    }
+
+    function playSuccessSound() {
+        try {
+            const ctx = getAudioContext(); const now = ctx.currentTime;
+            const freqs = [587.33, 739.99, 880.00, 1174.66];
+            freqs.forEach((f, idx) => {
+                const osc = ctx.createOscillator(); const gain = ctx.createGain();
+                osc.type = 'sine'; osc.frequency.setValueAtTime(f, now + idx * 0.1);
+                gain.gain.setValueAtTime(0.001, now + idx * 0.1);
+                gain.gain.exponentialRampToValueAtTime(0.2, now + idx * 0.1 + 0.03);
+                gain.gain.exponentialRampToValueAtTime(0.0001, now + idx * 0.1 + 0.8);
+                osc.connect(gain); gain.connect(ctx.destination);
+                osc.start(now + idx * 0.1); osc.stop(now + idx * 0.1 + 0.85);
+            });
+        } catch (e) {}
+    }
+
+    // --- Visual Effects (Restored to Full Power!) ---
+    function triggerNeonEffects(e, color = '#C084FC') {
+        if (!e || !e.clientX) return;
+        const x = e.clientX; const y = e.clientY;
+        
+        // Shockwave
+        const ring = document.createElement('div');
+        ring.className = 'shockwave-ring';
+        ring.style.left = `${x}px`; ring.style.top = `${y}px`;
+        ring.style.borderColor = color; ring.style.boxShadow = `0 0 20px ${color}`;
+        document.body.appendChild(ring);
+        setTimeout(() => ring.remove(), 450);
+
+        // Particles
+        for (let i = 0; i < 8; i++) {
+            const p = document.createElement('div');
+            p.className = 'neon-particle';
+            p.style.left = `${x}px`; p.style.top = `${y}px`;
+            p.style.backgroundColor = color; p.style.boxShadow = `0 0 10px ${color}`;
+            const angle = (Math.PI * 2 / 8) * i;
+            const distance = 35 + Math.random() * 20;
+            p.style.setProperty('--tx', `${Math.cos(angle) * distance}px`);
+            p.style.setProperty('--ty', `${Math.sin(angle) * distance}px`);
+            document.body.appendChild(p);
+            setTimeout(() => p.remove(), 500);
+        }
+    }
+
+    function showToast(msg) {
+        const toast = document.getElementById('appToast');
+        document.getElementById('toastMessage').innerText = msg;
+        toast.classList.add('show');
+        setTimeout(() => toast.classList.remove('show'), 2500);
+    }
+
+    // --- Live Time Clock (Restored!) ---
+    function updateLiveTime() {
+        const now = new Date();
+        const d = String(now.getDate()).padStart(2, '0');
+        const m = String(now.getMonth() + 1).padStart(2, '0');
+        const y = now.getFullYear() + 543;
+        const hrs = String(now.getHours()).padStart(2, '0');
+        const mins = String(now.getMinutes()).padStart(2, '0');
+        const secs = String(now.getSeconds()).padStart(2, '0');
+        
+        document.getElementById('liveTime').innerText = `${d}/${m}/${y} • ${hrs}:${mins}:${secs}`;
+
+        const h = now.getHours();
+        const greetText = document.getElementById('greetText');
+        const greetIcon = document.getElementById('greetIcon');
+        if (h >= 5 && h < 12) {
+            greetText.innerText = "สวัสดีตอนเช้า"; greetIcon.className = "fa-solid fa-sun";
+        } else if (h >= 12 && h < 18) {
+            greetText.innerText = "สวัสดีตอนบ่าย"; greetIcon.className = "fa-solid fa-cloud-sun";
+        } else {
+            greetText.innerText = "ราตรีสวัสดิ์"; greetIcon.className = "fa-solid fa-moon";
+        }
+    }
+    setInterval(updateLiveTime, 1000);
+    updateLiveTime();
+
+    // --- Core Logic ---
+    window.addEventListener('load', () => {
+        setTimeout(() => {
+            const intro = document.getElementById('introAnimScreen');
+            intro.classList.add('hide');
+            setTimeout(() => intro.remove(), 600);
+        }, 2200); 
+        loadSettings(); 
+    });
+
+    function handleLoginSubmit(e, isGuest) {
+        triggerNeonEffects(e, '#9333EA');
+        playTapSound(600);
+
+        let finalUsername = "ผู้เยี่ยมชม";
+        let displayUsername = "ผู้เยี่ยมชม";
+
+        if (!isGuest) {
+            const inputVal = document.getElementById('usernameInput').value.trim();
+            const passVal = document.getElementById('passwordInput').value.trim();
+            if (inputVal === "" || passVal === "") {
+                showToast("⚠️ กรุณากรอกชื่อผู้ใช้งานและรหัสผ่าน");
+                return;
+            }
+            finalUsername = inputVal;
+            // limit display name length
+            displayUsername = finalUsername.length > 8 ? finalUsername.substring(0,8) + ".." : finalUsername;
+            e.currentTarget.classList.add('loading');
+        }
+
+        showToast("กำลังเข้าสู่ระบบ...");
+
+        setTimeout(() => {
+            playLaunchSound();
+            document.getElementById('splashScreen').classList.add('hide');
+            document.getElementById('userNameDisplay').innerText = displayUsername;
+            
+            if (isGuest) {
+                document.getElementById('userProfilePic').innerHTML = `<i class="fa-solid fa-user"></i>`;
+            } else {
+                const initial = finalUsername.charAt(0).toUpperCase();
+                document.getElementById('userProfilePic').innerHTML = `<span>${initial}</span>`;
+            }
+
+            if (!isGuest) e.currentTarget.classList.remove('loading');
+            document.getElementById('usernameInput').value = '';
+            document.getElementById('passwordInput').value = '';
+
+        }, 1200);
+    }
+
+    function logout() {
+        toggleSettings();
+        document.getElementById('splashScreen').classList.remove('hide');
+        document.getElementById('userNameDisplay').innerText = `DBT PULSE`;
+        document.getElementById('userProfilePic').innerHTML = `<i class="fa-solid fa-user"></i>`;
+    }
+
+    function toggleSettings() {
+        playTapSound(500);
+        document.getElementById('settingsModal').classList.toggle('active');
+    }
+
+    function toggleDarkMode() {
+        playTapSound(650);
+        const isDark = document.getElementById('darkModeToggle').checked;
+        if(isDark) {
+            document.documentElement.setAttribute('data-theme', 'dark');
+            localStorage.setItem('dbtTheme', 'dark');
+        } else {
+            document.documentElement.removeAttribute('data-theme');
+            localStorage.setItem('dbtTheme', 'light');
+        }
+    }
+
+    function switchLanguage(lang) {
+        playTapSound(550);
+        document.getElementById('btnLangTH').classList.remove('active');
+        document.getElementById('btnLangEN').classList.remove('active');
+        document.getElementById('btnLang' + lang).classList.add('active');
+        localStorage.setItem('dbtLang', lang);
+
+        if(lang === 'EN') {
+            document.getElementById('homeTitle').innerText = "Smart Information Hub";
+        } else {
+            document.getElementById('homeTitle').innerText = "ศูนย์รวมสารสนเทศอัจฉริยะ";
+        }
+    }
+
+    function loadSettings() {
+        const savedTheme = localStorage.getItem('dbtTheme');
+        if(savedTheme === 'dark') {
+            document.documentElement.setAttribute('data-theme', 'dark');
+            document.getElementById('darkModeToggle').checked = true;
+        }
+        const savedLang = localStorage.getItem('dbtLang');
+        if(savedLang) switchLanguage(savedLang);
+    }
+
+    function filterHomeMenus() {
+        const query = document.getElementById('menuSearchInput').value.toLowerCase();
+        document.querySelectorAll('#mainMenuGrid .neon-card').forEach(card => {
+            const dataText = (card.getAttribute('data-title') || '').toLowerCase();
+            card.style.display = dataText.includes(query) ? 'flex' : 'none';
+        });
+    }
+
+    function filterTeacherRole(role, el) {
+        playTapSound(580);
+        document.querySelectorAll('.filter-pills-row .pill-btn').forEach(p => p.classList.remove('active'));
+        el.classList.add('active');
+
+        const groups = {
+            'head': { g: '.teacher-group-head', i: '.teacher-item-head' },
+            'official': { g: '.teacher-group-official', i: '.teacher-item-official' },
+            'contract': { g: '.teacher-group-contract', i: '.teacher-item-contract' }
+        };
+
+        Object.keys(groups).forEach(key => {
+            const isMatch = (role === 'all' || role === key);
+            document.querySelector(groups[key].g).style.display = isMatch ? 'flex' : 'none';
+            document.querySelectorAll(groups[key].i).forEach(item => item.style.display = isMatch ? 'flex' : 'none');
+        });
+    }
+
+    function goToView(viewId, e = null, color = '#9333EA') {
+        playTapSound(520);
+        if (e) triggerNeonEffects(e, color);
+
+        document.querySelectorAll('.view-pane').forEach(v => v.classList.remove('active'));
+        const target = document.getElementById('view-' + viewId);
+        if (target) {
+            target.classList.add('active');
+            document.querySelector('.content-scroll').scrollTop = 0;
+            if (viewId === 'uniform') setTimeout(() => scrollToUniformSlide(0), 100);
+        }
+
+        document.querySelectorAll('.bar-link').forEach(l => l.classList.remove('active'));
+        const navMap = { 'home': 0, 'curriculum': 1, 'personnel': 2, 'uniform': 3, 'contact': 4 };
+        if (navMap[viewId] !== undefined) document.querySelectorAll('.bar-link')[navMap[viewId]].classList.add('active');
+    }
+
+    function scrollToUniformSlide(index, el = null) {
+        playTapSound(600);
+        const carousel = document.getElementById('uniformCarousel');
+        const slideWidth = carousel.offsetWidth;
+        carousel.scrollTo({ left: slideWidth * index, behavior: 'smooth' });
+        updateUniformActiveState(index);
+    }
+
+    function handleUniformCarouselScroll() {
+        const carousel = document.getElementById('uniformCarousel');
+        const currentIndex = Math.round(carousel.scrollLeft / carousel.offsetWidth);
+        updateUniformActiveState(currentIndex);
+    }
+
+    function updateUniformActiveState(index) {
+        document.querySelectorAll('#uniformTabsNav .type-pill').forEach((pill, i) => {
+            if (i === index) {
+                pill.classList.add('active');
+                pill.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+            } else {
+                pill.classList.remove('active');
+            }
+        });
+        document.querySelectorAll('#carouselDots .dot').forEach((dot, i) => {
+            dot.classList.toggle('active', i === index);
+        });
+    }
+
+    function filterGender(gender, el) {
+        playTapSound(640);
+        document.querySelectorAll('.gender-toggle-btn').forEach(btn => btn.classList.remove('active'));
+        el.classList.add('active');
+
+        document.querySelectorAll('.male-block').forEach(b => b.style.display = (gender === 'all' || gender === 'male') ? 'flex' : 'none');
+        document.querySelectorAll('.female-block').forEach(b => b.style.display = (gender === 'all' || gender === 'female') ? 'flex' : 'none');
+    }
+
+    function startScanAnimation(type) {
+        playTapSound(700);
+        const laser = document.getElementById('laser-' + type);
+        if (laser) {
+            laser.style.display = 'block';
+            laser.style.animation = 'scanMotion 1.5s ease-in-out infinite';
+            setTimeout(() => {
+                laser.style.display = 'none';
+                laser.style.animation = 'none';
+                playSuccessSound();
+                showToast('✨ สแกนตรวจสอบเรียบร้อย: เครื่องแต่งกายถูกระเบียบ!');
+            }, 2500);
+        }
+    }
+
+    function toggleCheckItem(el) {
+        playTapSound(540);
+        el.classList.toggle('checked');
+        el.querySelector('.check-box-icon').className = el.classList.contains('checked') ? 'fa-solid fa-square-check check-box-icon' : 'fa-regular fa-square check-box-icon';
+
+        const totalItems = document.querySelectorAll('.check-item').length;
+        const checkedItems = document.querySelectorAll('.check-item.checked').length;
+        if (totalItems === checkedItems && typeof confetti === 'function') {
+            playSuccessSound();
+            confetti({ particleCount: 80, spread: 60, origin: { y: 0.75 } });
+            showToast('🎉 ยอดเยี่ยมมาก! คุณพร้อมแล้ว');
+        }
+    }
+
+    function openImageZoom(imgSrc) {
+        playTapSound(620);
+        document.getElementById('zoomedImageTag').src = imgSrc;
+        document.getElementById('imageZoomModal').classList.add('active');
+    }
+    function closeImageZoom() { playTapSound(480); document.getElementById('imageZoomModal').classList.remove('active'); }
+
+    function showTeacher(name, pos, img, email, line, e = null) {
+        playTapSound(600);
+        if (e) triggerNeonEffects(e, '#A825F8');
+        document.getElementById('mName').innerText = name;
+        document.getElementById('mPos').innerText = pos;
+        document.getElementById('mAvatar').src = img;
+        document.getElementById('mEmail').innerText = email;
+        document.getElementById('mLine').innerText = line;
+        document.getElementById('teacherModal').classList.add('active');
+    }
+    function closeTeacherModal(e) { playTapSound(480); document.getElementById('teacherModal').classList.remove('active'); }
+    function closeTeacherModalDirect() { playTapSound(480); document.getElementById('teacherModal').classList.remove('active'); }
+
+    function addLike(btn, e) {
+        triggerNeonEffects(e, '#FF3388'); playTapSound(750);
+        const cntSpan = btn.querySelector('.like-cnt');
+        cntSpan.innerText = parseInt(cntSpan.innerText) + 1;
+        showToast('ขอบคุณสำหรับกำลังใจค่ะ 💖');
+    }
+
+    const mascotQuotes = [ "ยินดีต้อนรับสู่ DBT Pulse น้า ✨", "วันนี้อากาศดีจังเลย 🌤️", "อย่าลืมเข้าเรียนให้ตรงเวลานะ ⏰", "มีอะไรให้ช่วยกดดูเมนูได้เลย 🚀", "แผนกเรามีห้องปฏิบัติการ 4 ห้องล่ะ 💻" ];
+    function talkMascot(e) {
+        triggerNeonEffects(e, '#C084FC'); playMascotSound();
+        const bunny = document.getElementById('mochiBunnyAvatar');
+        document.getElementById('mascotSpeech').innerText = mascotQuotes[Math.floor(Math.random() * mascotQuotes.length)];
+        bunny.classList.remove('wiggling'); void bunny.offsetWidth; bunny.classList.add('wiggling');
+    }
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,665 @@
+/* นำเข้าฟอนต์และกำหนดตัวแปรสีให้แก้ไขง่าย */
+@import url('https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;700&display=swap');
+
+:root {
+    --bg-dark: #05000a; /* สีพื้นหลังดำอมม่วง */
+    --neon-purple: #b533ff; /* สีม่วงนีออนสว่าง */
+    --neon-purple-dim: rgba(181, 51, 255, 0.2);
+    --neon-white: #ffffff; /* สีขาวสว่าง */
+    --glass-bg: rgba(15, 5, 25, 0.65); /* สีกระจกโปร่งแสง */
+    --glass-border: rgba(181, 51, 255, 0.3);
+    --text-main: #f0e6ff;
+    --text-muted: #a38cc2;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Kanit', sans-serif;
+}
+
+/* ตกแต่งแถบเลื่อน (Scrollbar) ให้เป็นสีนีออน */
+::-webkit-scrollbar {
+    width: 6px;
+}
+::-webkit-scrollbar-track {
+    background: var(--bg-dark);
+}
+::-webkit-scrollbar-thumb {
+    background: var(--neon-purple);
+    border-radius: 10px;
+}
+
+body {
+    background-color: var(--bg-dark);
+    color: var(--text-main);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    overflow-x: hidden;
+    position: relative;
+}
+
+/* 1. พื้นหลังตารางไซเบอร์ (Cyber Grid) ขยับได้ */
+.cyber-grid {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background-image: 
+        linear-gradient(var(--neon-purple-dim) 1px, transparent 1px),
+        linear-gradient(90deg, var(--neon-purple-dim) 1px, transparent 1px);
+    background-size: 40px 40px;
+    opacity: 0.15;
+    z-index: -2;
+    transform: perspective(500px) rotateX(60deg) translateY(-100px) translateZ(-200px);
+    animation: gridMove 20s linear infinite;
+}
+
+@keyframes gridMove {
+    0% { background-position: 0 0; }
+    100% { background-position: 0 40px; }
+}
+
+/* 2. ดวงไฟนีออนลอยไปมาเบลอๆ พื้นหลัง */
+.neon-orb {
+    position: fixed;
+    border-radius: 50%;
+    filter: blur(120px);
+    z-index: -1;
+    opacity: 0.4;
+    animation: orbFloat 8s infinite alternate ease-in-out;
+}
+
+.orb-1 {
+    width: 400px;
+    height: 400px;
+    background: var(--neon-purple);
+    top: -100px;
+    left: -150px;
+}
+
+.orb-2 {
+    width: 300px;
+    height: 300px;
+    background: var(--neon-white);
+    bottom: -50px;
+    right: -100px;
+    animation-delay: -4s;
+}
+
+.orb-3 {
+    width: 250px;
+    height: 250px;
+    background: #7a00cc;
+    top: 40%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    animation-duration: 12s;
+}
+
+@keyframes orbFloat {
+    0% { transform: scale(1) translateY(0); }
+    100% { transform: scale(1.2) translateY(30px); }
+}
+
+/* โครงสร้างกรอบแอปหลัก */
+.app-wrapper {
+    width: 100%;
+    max-width: 480px;
+    background: var(--glass-bg);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-left: 1px solid var(--glass-border);
+    border-right: 1px solid var(--glass-border);
+    box-shadow: 0 0 60px rgba(0,0,0,0.8);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    z-index: 1;
+}
+
+/* 3. ส่วนหัว Header สุดหรู */
+.hero-section {
+    padding: 60px 20px 40px;
+    text-align: center;
+    position: relative;
+    border-bottom: 1px solid var(--glass-border);
+    background: linear-gradient(180deg, rgba(181, 51, 255, 0.15) 0%, transparent 100%);
+}
+
+/* โลโก้ที่มีเส้นขอบเรืองแสงเต้นเป็นจังหวะ */
+.pulse-ring {
+    width: 90px;
+    height: 90px;
+    background: rgba(255,255,255,0.05);
+    border-radius: 50%;
+    margin: 0 auto 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    box-shadow: 0 0 20px var(--neon-purple), inset 0 0 20px var(--neon-purple);
+    animation: borderPulse 2s infinite;
+}
+
+@keyframes borderPulse {
+    0% { box-shadow: 0 0 20px var(--neon-purple), inset 0 0 20px var(--neon-purple); }
+    50% { box-shadow: 0 0 40px var(--neon-purple), inset 0 0 40px var(--neon-white); }
+    100% { box-shadow: 0 0 20px var(--neon-purple), inset 0 0 20px var(--neon-purple); }
+}
+
+.logo-icon {
+    font-size: 40px;
+    color: var(--neon-white);
+    text-shadow: 0 0 10px var(--neon-white), 0 0 20px var(--neon-purple);
+}
+
+.glitch-text {
+    font-size: 2.8rem;
+    font-weight: 700;
+    color: var(--neon-white);
+    text-shadow: 0 0 10px var(--neon-white), 0 0 20px var(--neon-purple), 0 0 40px var(--neon-purple);
+    margin-bottom: 10px;
+    letter-spacing: 2px;
+}
+
+.badge {
+    display: inline-block;
+    background: rgba(181, 51, 255, 0.2);
+    border: 1px solid var(--neon-purple);
+    color: var(--neon-white);
+    padding: 4px 15px;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    letter-spacing: 1px;
+    margin-bottom: 15px;
+    box-shadow: 0 0 10px var(--neon-purple-dim);
+}
+
+.hero-section h2 {
+    font-size: 1.2rem;
+    font-weight: 500;
+    color: var(--neon-white);
+    letter-spacing: 1px;
+}
+
+.hero-section p {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    margin-top: 8px;
+}
+
+/* 4. ส่วน Dashboard เมนู */
+.dashboard {
+    padding: 30px 20px;
+    flex-grow: 1;
+}
+
+.section-title {
+    display: flex;
+    align-items: center;
+    margin-bottom: 25px;
+    gap: 15px;
+}
+
+.section-title h3 {
+    font-size: 1.1rem;
+    color: var(--neon-white);
+    text-shadow: 0 0 10px var(--neon-purple);
+    font-weight: 500;
+}
+
+.neon-line {
+    flex-grow: 1;
+    height: 1px;
+    background: linear-gradient(90deg, var(--neon-purple), transparent);
+    box-shadow: 0 0 10px var(--neon-purple);
+}
+
+.grid-container {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+/* 5. การ์ดเมนูแบบมืออาชีพ (Glassmorphism + Neon) */
+.glass-card {
+    display: flex;
+    align-items: center;
+    padding: 20px;
+    background: rgba(255, 255, 255, 0.02);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    border-radius: 16px;
+    text-decoration: none;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.card-glow {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    background: var(--neon-purple);
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    opacity: 0;
+    transition: all 0.5s ease;
+    filter: blur(30px);
+    z-index: 0;
+}
+
+/* ลูกเล่นตอนเอาเมาส์ชี้การ์ด */
+.glass-card:hover {
+    transform: translateX(10px);
+    border-color: var(--neon-purple);
+    background: rgba(181, 51, 255, 0.1);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5), inset 0 0 15px rgba(181, 51, 255, 0.3);
+}
+
+.glass-card:hover .card-glow {
+    width: 150%;
+    height: 150%;
+    opacity: 0.15;
+}
+
+.icon-wrapper {
+    width: 50px;
+    height: 50px;
+    background: rgba(0,0,0,0.4);
+    border: 1px solid var(--glass-border);
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    color: var(--neon-white);
+    margin-right: 20px;
+    position: relative;
+    z-index: 1;
+    transition: all 0.3s ease;
+}
+
+.glass-card:hover .icon-wrapper {
+    background: var(--neon-white);
+    color: var(--neon-purple);
+    box-shadow: 0 0 15px var(--neon-white);
+    transform: scale(1.1) rotate(5deg);
+}
+
+.card-content {
+    flex-grow: 1;
+    position: relative;
+    z-index: 1;
+}
+
+.card-content h3 {
+    font-size: 1.05rem;
+    color: var(--neon-white);
+    font-weight: 500;
+    margin-bottom: 4px;
+    transition: all 0.3s ease;
+}
+
+.glass-card:hover .card-content h3 {
+    text-shadow: 0 0 10px var(--neon-purple);
+}
+
+.card-content p {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+}
+
+.arrow-icon {
+    color: var(--text-muted);
+    font-size: 16px;
+    position: relative;
+    z-index: 1;
+    transition: all 0.3s ease;
+    opacity: 0.5;
+}
+
+.glass-card:hover .arrow-icon {
+    color: var(--neon-white);
+    opacity: 1;
+    transform: translateX(5px);
+    text-shadow: 0 0 10px var(--neon-white);
+}
+
+/* 6. การ์ดช่องทางการติดต่อ (ทำให้เด่นสุด) */
+.premium-card {
+    background: linear-gradient(90deg, rgba(181, 51, 255, 0.2) 0%, rgba(255,255,255,0.05) 100%);
+    border: 1px solid var(--neon-purple);
+    box-shadow: 0 0 20px rgba(181, 51, 255, 0.2);
+    margin-top: 10px;
+}
+
+.premium-card .icon-wrapper {
+    background: rgba(181, 51, 255, 0.3);
+    border-color: var(--neon-white);
+}
+
+.premium-card:hover {
+    box-shadow: 0 0 30px var(--neon-purple), inset 0 0 20px var(--neon-white);
+    border-color: var(--neon-white);
+}
+
+/* ส่วนท้ายสุด (Footer) */
+footer {
+    text-align: center;
+    padding: 25px 20px;
+    border-top: 1px solid rgba(255,255,255,0.05);
+    background: rgba(0,0,0,0.2);
+}
+
+footer p {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    letter-spacing: 1px;
+}/* =========================================
+   7. ระบบ Popup (Modal) แอนิเมชันล้ำๆ
+   ========================================= */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: rgba(0, 0, 0, 0.7);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 100;
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.3s ease;
+}
+
+/* เมื่อสั่งเปิด Modal */
+.modal-overlay.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+.modal-content {
+    width: 90%;
+    max-width: 420px;
+    background: var(--glass-bg);
+    border: 1px solid var(--neon-purple);
+    box-shadow: 0 0 40px rgba(181, 51, 255, 0.4);
+    border-radius: 20px;
+    padding: 30px 25px;
+    transform: scale(0.8) translateY(50px); /* ย่อและเลื่อนลงนิดนึงก่อนแสดง */
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    position: relative;
+}
+
+.modal-overlay.active .modal-content {
+    transform: scale(1) translateY(0); /* เด้งกลับมาขนาดปกติ */
+}
+
+/* ปุ่มกากบาทปิด Modal */
+.close-btn {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    background: transparent;
+    border: none;
+    color: var(--text-muted);
+    font-size: 24px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.close-btn:hover {
+    color: var(--neon-white);
+    transform: rotate(90deg);
+    text-shadow: 0 0 10px var(--neon-purple);
+}
+
+.modal-header {
+    display: flex;
+    align-items: center;
+    margin-bottom: 20px;
+    padding-bottom: 15px;
+    border-bottom: 1px solid var(--glass-border);
+}
+
+.modal-header .icon-wrapper {
+    background: var(--neon-white);
+    color: var(--neon-purple);
+    box-shadow: 0 0 15px var(--neon-white);
+    margin-right: 15px;
+}
+
+.modal-header h3 {
+    font-size: 1.2rem;
+    color: var(--neon-white);
+    text-shadow: 0 0 10px var(--neon-purple);
+}
+
+.modal-body p {
+    color: var(--text-main);
+    line-height: 1.6;
+    font-size: 0.95rem;
+}
+
+/* ตกแต่งปุ่มลิงก์ข้างใน Modal */
+.contact-btn {
+    display: inline-block;
+    margin-top: 15px;
+    padding: 10px 20px;
+    background: rgba(181, 51, 255, 0.2);
+    border: 1px solid var(--neon-purple);
+    color: var(--neon-white);
+    text-decoration: none;
+    border-radius: 10px;
+    transition: all 0.3s ease;
+}
+
+.contact-btn:hover {
+    background: var(--neon-purple);
+    box-shadow: 0 0 15px var(--neon-purple);
+}/* =========================================
+   8. ดีไซน์หน้าต่าง Pop-up ให้เลื่อนได้บนมือถือ
+   ========================================= */
+.modal-content {
+    max-height: 85vh;
+    overflow-y: auto; /* ทำให้เลื่อนขึ้นลงได้เมื่อเนื้อหายาว */
+}
+
+/* =========================================
+   9. โครงสร้างตารางบุคลากรแบบ Responsive
+   ========================================= */
+.personnel-wrapper {
+    text-align: center;
+}
+
+.personnel-section-title {
+    color: var(--neon-white);
+    font-size: 1.1rem;
+    font-weight: 600;
+    margin: 25px 0 15px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid rgba(181, 51, 255, 0.4);
+    text-shadow: 0 0 10px var(--neon-purple);
+}
+
+.personnel-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 15px;
+}
+
+.head-grid {
+    grid-template-columns: minmax(150px, 220px);
+    justify-content: center;
+}
+
+.personnel-card {
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(181, 51, 255, 0.2);
+    border-radius: 12px;
+    padding: 15px 10px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    transition: all 0.3s ease;
+}
+
+.personnel-card:hover {
+    background: rgba(181, 51, 255, 0.1);
+    border-color: var(--neon-purple);
+    box-shadow: 0 0 20px rgba(181, 51, 255, 0.2);
+    transform: translateY(-5px);
+}
+
+.personnel-img {
+    width: 80px;
+    height: 100px;
+    object-fit: cover;
+    border: 2px solid var(--neon-purple);
+    border-radius: 8px;
+    margin-bottom: 12px;
+    box-shadow: 0 0 10px rgba(181, 51, 255, 0.3);
+}
+
+.personnel-name {
+    color: var(--neon-white);
+    font-size: 0.9rem;
+    font-weight: 600;
+    margin-bottom: 5px;
+}
+
+.personnel-title {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    line-height: 1.4;
+    margin-bottom: 8px;
+}
+
+.personnel-contact {
+    font-size: 0.7rem;
+    color: #c471f5;
+    line-height: 1.5;
+}/* =========================================
+   10. หน้าจอ Loading Screen ไซเบอร์พังก์
+   ========================================= */
+.loader-wrapper {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: #05010f; /* สีดำอมม่วงเข้มมิดชิด */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999; /* ให้อยู่หน้าสุดบังทุกสิ่ง */
+    transition: opacity 0.8s ease-out, visibility 0.8s;
+}
+
+.loader-content {
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* เอฟเฟกต์โลโก้เด้งและไฟกะพริบ */
+.cyber-logo {
+    font-size: 3.5rem;
+    font-weight: 900;
+    color: transparent;
+    -webkit-text-stroke: 2px var(--neon-purple);
+    text-transform: uppercase;
+    letter-spacing: 5px;
+    margin-bottom: 25px;
+    animation: glitch-bounce 2s infinite, neon-flicker 1.5s infinite;
+}
+
+/* กรอบแถบโหลด */
+.loading-bar-container {
+    width: 250px;
+    height: 8px;
+    background: rgba(181, 51, 255, 0.1);
+    border: 1px solid rgba(181, 51, 255, 0.5);
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 0 10px rgba(181, 51, 255, 0.3);
+}
+
+/* เส้นสีม่วงวิ่งๆ */
+.loading-bar {
+    width: 0%;
+    height: 100%;
+    background: var(--neon-purple);
+    box-shadow: 0 0 15px var(--neon-purple), 0 0 30px var(--neon-purple);
+    transition: width 0.1s linear;
+}
+
+/* ตัวหนังสืออารมณ์โค้ดคอมพิวเตอร์ */
+.loading-text {
+    color: var(--neon-white);
+    margin-top: 15px;
+    font-size: 0.85rem;
+    letter-spacing: 3px;
+    font-family: 'Courier New', Courier, monospace;
+    text-shadow: 0 0 5px var(--neon-purple);
+}
+
+/* คีย์เฟรมให้โลโก้เด้ง */
+@keyframes glitch-bounce {
+    0%, 100% { transform: translateY(0) scale(1); }
+    50% { transform: translateY(-10px) scale(1.05); }
+}
+
+/* คีย์เฟรมให้ไฟนีออนกะพริบแบบหนังไซไฟ */
+@keyframes neon-flicker {
+    0%, 19%, 21%, 23%, 25%, 54%, 56%, 100% {
+        text-shadow: 0 0 5px #fff, 0 0 10px #fff, 0 0 20px var(--neon-purple), 0 0 40px var(--neon-purple);
+    }
+    20%, 24%, 55% {
+        text-shadow: none;
+    }
+}
+
+/* คลาสสำหรับซ่อนหน้าจอโหลดเมื่อเสร็จแล้ว */
+.loader-wrapper.hidden {
+    opacity: 0;
+    visibility: hidden;
+}/* =========================================
+   11. ระบบเปลี่ยนสีนีออนตามหมวดหมู่ (Dynamic Colors)
+   ========================================= */
+
+/* เอฟเฟกต์กรอบเมนูหน้าแรกเวลาเอาเมาส์ชี้ (หรือตอนใช้นิ้วแตะ) */
+.glass-card:hover {
+    border-color: var(--card-neon) !important;
+    box-shadow: 0 0 20px var(--card-neon) !important;
+}
+.glass-card:hover i {
+    color: var(--card-neon) !important;
+    text-shadow: 0 0 15px var(--card-neon) !important;
+}
+
+/* เปลี่ยนสีหน้าต่าง Pop-up (Modal) ตามหมวดที่กด */
+.modal-content {
+    border: 1px solid var(--modal-neon, var(--neon-purple)) !important;
+    box-shadow: 0 0 20px rgba(0,0,0,0.5), 0 0 30px var(--modal-neon, var(--neon-purple)) !important;
+}
+#modalTitle {
+    color: var(--modal-neon, var(--neon-purple)) !important;
+    text-shadow: 0 0 10px var(--modal-neon, var(--neon-purple)) !important;
+}
+#modalIcon {
+    color: var(--modal-neon, var(--neon-purple)) !important;
+    text-shadow: 0 0 15px var(--modal-neon, var(--neon-purple)) !important;
+}
